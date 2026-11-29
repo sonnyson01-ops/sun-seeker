@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun-Seeker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Lora:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one quiet reading column; a library view of parts and halves; drawers for contents, type settings and search. */
+:root{
+  --bg:#faf8f4; --surface:#ffffff; --ink:#26221c; --muted:#6f685d; --line:#e5dfd4;
+  --accent:#1d6b66; --gold:#c08a1e; --mark:rgba(192,138,30,.22);
+  --display:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --ui:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --read:"Literata", Georgia, serif;
+  --fs:20px; --lh:1.7; --measure:36em;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1c23; --surface:#23242d; --ink:#e7e2d7; --muted:#9d978b; --line:#34353f;
+    --accent:#6fc4ba; --gold:#e1ae48; --mark:rgba(225,174,72,.25); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1c23; --surface:#23242d; --ink:#e7e2d7; --muted:#9d978b; --line:#34353f;
+  --accent:#6fc4ba; --gold:#e1ae48; --mark:rgba(225,174,72,.25); color-scheme: dark;
+}
+:root[data-reader="paper"]{
+  --bg:#faf8f4; --surface:#ffffff; --ink:#26221c; --muted:#6f685d; --line:#e5dfd4;
+  --accent:#1d6b66; --gold:#c08a1e; --mark:rgba(192,138,30,.22); color-scheme: light;
+}
+:root[data-reader="sand"]{
+  --bg:#efe4cd; --surface:#f6eddb; --ink:#3a2e21; --muted:#7a6a54; --line:#dbc9a8;
+  --accent:#7d4a14; --gold:#a8701b; --mark:rgba(168,112,27,.25); color-scheme: light;
+}
+:root[data-reader="dusk"]{
+  --bg:#1b1c23; --surface:#23242d; --ink:#e7e2d7; --muted:#9d978b; --line:#34353f;
+  --accent:#6fc4ba; --gold:#e1ae48; --mark:rgba(225,174,72,.25); color-scheme: dark;
+}
+:root[data-reader="night"]{
+  --bg:#000000; --surface:#0e0e11; --ink:#b8b2a7; --muted:#76726a; --line:#1f1f24;
+  --accent:#5aa79e; --gold:#c4923a; --mark:rgba(196,146,58,.28); color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:var(--ui); font-size:16px; -webkit-font-smoothing:antialiased; transition:background-color .25s ease, color .25s ease}
+button{font:inherit; color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important; scroll-behavior:auto !important} }
+
+/* ---------- top bar ---------- */
+.bar{position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:4px; padding:8px max(12px, env(safe-area-inset-left)); background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); transition:transform .25s ease}
+.bar.hide{transform:translateY(-100%)}
+.iconbtn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:40px; height:40px; padding:0 10px; border:0; border-radius:8px; background:transparent; cursor:pointer; color:var(--ink)}
+.iconbtn:hover{background:color-mix(in srgb, var(--ink) 8%, transparent)}
+.iconbtn svg{width:20px; height:20px; flex:none}
+.iconbtn .lbl{font-size:14px; font-weight:500}
+.bar-title{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; cursor:pointer; background:none; border:0; padding:2px 8px}
+.bar-title .t1{font-family:var(--display); font-weight:600; font-size:20px; line-height:1.1; letter-spacing:.01em}
+.bar-title .t2{font-size:12.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+.chip{display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 10px; border:1px solid var(--line); border-radius:999px; background:var(--surface); font-size:12.5px; font-weight:500; cursor:pointer; white-space:nowrap}
+.chip .dot{width:8px; height:8px; border-radius:50%; background:var(--muted)}
+.chip[data-state="live"] .dot{background:#3a9a5b}
+.chip[data-state="checking"] .dot{background:var(--gold); animation:pulse 1.2s ease-in-out infinite}
+.chip[data-state="saved"] .dot{background:var(--gold)}
+.chip[data-state="error"] .dot{background:#c2483d}
+@keyframes pulse{50%{opacity:.3}}
+.progress{position:fixed; top:0; left:0; height:3px; width:0; background:var(--gold); z-index:40; transition:width .15s linear}
+@media (max-width:560px){ .chip .ctext{display:none} .chip{padding:0 9px} .iconbtn .lbl{display:none} .hide-sm{display:none} }
+
+/* ---------- library ---------- */
+.home{max-width:880px; margin:0 auto; padding:40px 20px 80px; display:grid; gap:40px}
+.hero{display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:center}
+.sun{width:84px; height:84px; border-radius:50%; background:radial-gradient(circle at 50% 50%, var(--gold) 0 34%, transparent 35%), conic-gradient(from 0deg, var(--gold) 0 4deg, transparent 4deg 22.5deg, var(--gold) 22.5deg 26.5deg, transparent 26.5deg 45deg, var(--gold) 45deg 49deg, transparent 49deg 67.5deg, var(--gold) 67.5deg 71.5deg, transparent 71.5deg 90deg, var(--gold) 90deg 94deg, transparent 94deg 112.5deg, var(--gold) 112.5deg 116.5deg, transparent 116.5deg 135deg, var(--gold) 135deg 139deg, transparent 139deg 157.5deg, var(--gold) 157.5deg 161.5deg, transparent 161.5deg 180deg, var(--gold) 180deg 184deg, transparent 184deg 202.5deg, var(--gold) 202.5deg 206.5deg, transparent 206.5deg 225deg, var(--gold) 225deg 229deg, transparent 229deg 247.5deg, var(--gold) 247.5deg 251.5deg, transparent 251.5deg 270deg, var(--gold) 270deg 274deg, transparent 274deg 292.5deg, var(--gold) 292.5deg 296.5deg, transparent 296.5deg 315deg, var(--gold) 315deg 319deg, transparent 319deg 337.5deg, var(--gold) 337.5deg 341.5deg, transparent 341.5deg 360deg); -webkit-mask:radial-gradient(circle, #000 0 70%, transparent 71%); mask:radial-gradient(circle, #000 0 70%, transparent 71%)}
+.hero h1{margin:0; font-family:var(--display); font-weight:600; font-size:clamp(44px, 8vw, 64px); line-height:1; letter-spacing:.01em; text-wrap:balance}
+.hero p{margin:8px 0 0; color:var(--muted); font-size:17px; line-height:1.5; max-width:52ch}
+.stats{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:12px; font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink); font-weight:600}
+.cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px}
+.card{display:grid; gap:6px; padding:18px 20px; border:1px solid var(--line); border-radius:12px; background:var(--surface); text-align:left; cursor:pointer; transition:border-color .15s, transform .15s}
+.card:hover{border-color:var(--accent)}
+.card.primary{border-color:color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow:0 1px 0 var(--line), 0 10px 30px -18px color-mix(in srgb, var(--accent) 60%, transparent)}
+.card .k{font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+.card .ttl{font-family:var(--display); font-size:24px; font-weight:600; line-height:1.15; text-wrap:balance}
+.card .sub{font-size:14px; color:var(--muted)}
+.bar-mini{height:4px; border-radius:2px; background:var(--line); overflow:hidden; margin-top:6px}
+.bar-mini i{display:block; height:100%; background:var(--gold); border-radius:2px}
+.sect-h{display:flex; align-items:baseline; justify-content:space-between; gap:12px; border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:6px}
+.sect-h h2{margin:0; font-family:var(--display); font-size:28px; font-weight:600}
+.sect-h span{font-size:14px; color:var(--muted)}
+.notice{padding:12px 16px; border-radius:10px; border:1px dashed var(--line); color:var(--muted); font-size:14px; line-height:1.5}
+
+/* ---------- parts list (shared by library + contents drawer) ---------- */
+.parts{display:grid}
+.part{border-bottom:1px solid var(--line)}
+.part > summary{list-style:none; display:grid; grid-template-columns:56px 1fr auto; gap:14px; align-items:center; padding:14px 4px; cursor:pointer}
+.part > summary::-webkit-details-marker{display:none}
+.numeral{font-family:var(--display); font-size:30px; font-weight:600; color:var(--gold); text-align:center; font-variant-numeric:lining-nums}
+.part .pt{font-family:var(--display); font-size:22px; font-weight:600; line-height:1.15}
+.part .pm{font-size:13px; color:var(--muted); margin-top:2px; font-variant-numeric:tabular-nums}
+.part .pbar{width:72px}
+.chev{width:18px; height:18px; color:var(--muted); transition:transform .2s}
+.part[open] .chev{transform:rotate(90deg)}
+.pend{display:flex; align-items:center; gap:10px}
+.half{padding:0 0 10px 70px}
+.bookh{margin:22px 0 8px; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.bookh:first-child{margin-top:4px}
+.half h3{margin:6px 0 4px; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.chlist{list-style:none; margin:0; padding:0; display:grid}
+.chlist button{width:100%; display:grid; grid-template-columns:1fr auto auto; gap:10px; align-items:baseline; padding:8px 10px; border:0; border-radius:6px; background:transparent; text-align:left; cursor:pointer; font-size:15px; line-height:1.35}
+.chlist button:hover{background:color-mix(in srgb, var(--ink) 6%, transparent)}
+.chlist button[aria-current="true"]{background:color-mix(in srgb, var(--accent) 14%, transparent); font-weight:600}
+.chlist .ck{color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.chlist .rd{width:16px; text-align:center; color:var(--accent); font-size:13px}
+.chlist .rd.part-read{color:var(--gold)}
+@media (max-width:560px){ .half{padding-left:8px} .part > summary{grid-template-columns:40px 1fr auto; gap:10px} .part .pbar{width:44px} }
+
+/* ---------- reader ---------- */
+.reader{padding:34px 22px 120px}
+.prose{max-width:var(--measure); margin:0 auto; font-family:var(--read); font-size:var(--fs); line-height:var(--lh); hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word; font-kerning:normal}
+.ch-head{text-align:center; margin:18px 0 2.2em}
+.ch-kicker{margin:0 0 .6em; font-family:var(--ui); font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.ch-title{margin:0; font-family:var(--display); font-weight:600; font-size:clamp(34px, 6vw, 46px); line-height:1.08; text-wrap:balance}
+.ch-num{display:block; font-family:var(--display); font-style:italic; font-weight:500; font-size:.5em; color:var(--gold); margin-bottom:.25em}
+.ch-meta{margin-top:1em; font-family:var(--ui); font-size:13px; color:var(--muted)}
+.prose p{margin:0}
+.prose[data-para="book"] p + p{text-indent:1.4em}
+.prose[data-para="web"] p{margin-bottom:.95em}
+.prose[data-align="justify"] p{text-align:justify}
+.prose p.c{text-align:center; text-indent:0 !important}
+.prose .scene{text-align:center; color:var(--gold); margin:1.4em 0; letter-spacing:.8em; font-size:.9em}
+.prose .scene + p{text-indent:0 !important}
+.prose p.endmark{text-align:center; text-indent:0 !important; margin-top:2.4em; color:var(--muted)}
+.prose p.flash{animation:flash 2.4s ease-out}
+@keyframes flash{0%,40%{background:var(--mark)}100%{background:transparent}}
+.prose em{font-style:italic}
+.prose strong{font-weight:600}
+mark{background:var(--mark); color:inherit; border-radius:2px; padding:0 1px}
+.ch-end{max-width:var(--measure); margin:3.5em auto 0; display:grid; gap:12px}
+.ornament{text-align:center; color:var(--gold); font-size:18px; letter-spacing:.6em; margin-bottom:10px}
+.navrow{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.navrow .card .ttl{font-size:20px}
+.navrow .card.next{text-align:right}
+@media (max-width:560px){ .navrow{grid-template-columns:1fr} .navrow .card.next{text-align:left} .reader{padding:22px 18px 100px} }
+.player{position:fixed; left:50%; bottom:max(12px, env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:45; width:min(680px, calc(100vw - 20px)); display:grid; grid-template-columns:1fr auto; gap:8px 14px; align-items:center; padding:10px 12px 10px 16px; border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:0 14px 40px -14px rgba(0,0,0,.45)}
+.pl-info{min-width:0; display:grid; gap:1px}
+.pl-k{font-size:11.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-variant-numeric:tabular-nums}
+.pl-t{font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pl-ctrls{display:flex; align-items:center; gap:2px}
+.pl-main{width:48px; height:48px; border-radius:50%; background:var(--accent); color:var(--bg)}
+.pl-main:hover{background:color-mix(in srgb, var(--accent) 85%, var(--ink))}
+.pl-opts{grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:8px}
+.pl-opts label{display:inline-flex; align-items:center; gap:6px}
+.pl-opts select{height:32px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); font:inherit; font-size:13px; padding:0 6px; max-width:210px}
+.pl-opts input[type="checkbox"]{accent-color:var(--accent); width:16px; height:16px}
+.pl-stop{margin-left:auto; height:32px}
+.prose p.speaking, .prose .ch-title.speaking{background:var(--mark); border-radius:3px; box-shadow:0 0 0 6px var(--mark)}
+body.listening .timeleft{display:none}
+body.listening .reader{padding-bottom:220px}
+.timeleft{position:fixed; right:14px; bottom:14px; z-index:20; padding:6px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--line); font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums; transition:opacity .25s}
+.timeleft.hide{opacity:0}
+
+/* ---------- drawers & panels ---------- */
+.scrim{position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:opacity .2s}
+.scrim.on{opacity:1; pointer-events:auto}
+.drawer{position:fixed; z-index:60; top:0; bottom:0; width:min(420px, 92vw); background:var(--bg); border-color:var(--line); display:flex; flex-direction:column; transition:transform .25s ease; box-shadow:0 0 40px rgba(0,0,0,.18)}
+.drawer.left{left:0; border-right:1px solid var(--line); transform:translateX(-105%)}
+.drawer.right{right:0; border-left:1px solid var(--line); transform:translateX(105%)}
+.drawer.on{transform:none}
+.drawer-h{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 12px 12px 20px; border-bottom:1px solid var(--line)}
+.drawer-h h2{margin:0; font-family:var(--display); font-size:24px; font-weight:600}
+.drawer-b{flex:1; overflow:auto; padding:8px 16px 40px; overscroll-behavior:contain}
+.drawer .part .pt{font-size:19px}
+.drawer .numeral{font-size:24px}
+.drawer .part > summary{grid-template-columns:36px 1fr auto; gap:10px}
+.drawer .half{padding-left:8px}
+
+.setting{display:grid; gap:8px; padding:14px 4px; border-bottom:1px solid var(--line)}
+.setting > label, .setting > .lab{font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.seg{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; padding:4px; border-radius:10px; background:color-mix(in srgb, var(--ink) 6%, transparent)}
+.seg button{border:0; border-radius:7px; background:transparent; padding:9px 6px; cursor:pointer; font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.15); font-weight:600}
+.swatches{display:grid; grid-template-columns:repeat(5,1fr); gap:8px}
+.swatch{display:grid; gap:6px; justify-items:center; padding:8px 4px; border:1px solid var(--line); border-radius:10px; background:transparent; cursor:pointer; font-size:12.5px}
+.swatch i{width:34px; height:34px; border-radius:50%; border:1px solid rgba(128,128,128,.35); display:grid; place-items:center; font-style:normal; font-family:var(--display); font-size:18px}
+.swatch[aria-pressed="true"]{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent)}
+.range{display:flex; align-items:center; gap:12px}
+.range input{flex:1; accent-color:var(--accent)}
+.range output{min-width:44px; text-align:right; font-variant-numeric:tabular-nums; font-size:14px}
+.fontpick{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.fontpick button{border:1px solid var(--line); border-radius:10px; background:transparent; padding:10px; cursor:pointer; font-size:17px; text-align:left}
+.fontpick button small{display:block; font-family:var(--ui); font-size:11.5px; color:var(--muted)}
+.fontpick button[aria-pressed="true"]{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent)}
+
+.searchbox{display:flex; gap:8px; padding:12px 16px; border-bottom:1px solid var(--line)}
+.searchbox input{flex:1; height:42px; padding:0 14px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font:inherit; font-size:16px}
+.results{list-style:none; margin:0; padding:0}
+.results li button{display:grid; gap:4px; width:100%; padding:12px 8px; border:0; border-bottom:1px solid var(--line); background:transparent; text-align:left; cursor:pointer}
+.results li button:hover{background:color-mix(in srgb, var(--ink) 5%, transparent)}
+.results .where{font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--accent)}
+.results .snip{font-family:var(--read); font-size:15px; line-height:1.5}
+.muted{color:var(--muted); font-size:14px; padding:14px 8px; line-height:1.5}
+
+.pop{position:fixed; z-index:70; top:58px; right:12px; width:min(340px, calc(100vw - 24px)); padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); box-shadow:0 18px 40px -12px rgba(0,0,0,.35); display:grid; gap:10px; font-size:14px; line-height:1.5}
+.pop h3{margin:0; font-size:15px}
+.pop p{margin:0; color:var(--muted)}
+.btnrow{display:flex; flex-wrap:wrap; gap:8px}
+.btn{display:inline-flex; align-items:center; justify-content:center; height:36px; padding:0 14px; border-radius:8px; border:1px solid var(--line); background:var(--surface); cursor:pointer; font-size:14px; font-weight:500; text-decoration:none; color:var(--ink)}
+.btn.solid{background:var(--accent); border-color:var(--accent); color:var(--bg)}
+.toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%, 140%); z-index:80; padding:10px 16px; border-radius:10px; background:var(--ink); color:var(--bg); font-size:14px; transition:transform .3s ease; max-width:calc(100vw - 32px)}
+.toast.on{transform:translate(-50%, 0)}
+.loading{display:grid; place-items:center; min-height:50vh; color:var(--muted); font-family:var(--display); font-size:24px}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="bar" id="bar">
+  <button class="iconbtn" id="btnToc" aria-label="Contents" title="Contents (T)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">Contents</span>
+  </button>
+  <button class="iconbtn hide-sm" id="btnHome" aria-label="Library" title="Library">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h4v15H5a1 1 0 0 1-1-1zM9 4h4v15H9zM14.5 5.2l3.8-1 3.6 13.6-3.8 1z"/></svg>
+  </button>
+  <button class="bar-title" id="barTitle" aria-label="Back to library">
+    <span class="t1">Sun-Seeker</span>
+    <span class="t2" id="barSub">Library</span>
+  </button>
+  <button class="iconbtn" id="btnListen" aria-label="Listen" title="Read aloud" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/></svg><span class="lbl">Listen</span>
+  </button>
+  <button class="iconbtn" id="btnSearch" aria-label="Search the story" title="Search (/)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+  </button>
+  <button class="iconbtn" id="btnType" aria-label="Reading settings" title="Reading settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l5-12 5 12M4.7 14h6.6M15 18l3-7.5 3 7.5M15.9 16h4.2"/></svg>
+  </button>
+  <button class="iconbtn hide-sm" id="btnFull" aria-label="Full screen" title="Full screen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
+  <button class="chip" id="chip" data-state="checking" aria-haspopup="dialog"><span class="dot"></span><span class="ctext" id="chipText">Loading</span></button>
+</header>
+
+<main id="home" class="home" aria-live="polite"><div class="loading">Opening the story…</div></main>
+<main id="reader" class="reader" hidden>
+  <article class="prose" id="prose" data-para="book"></article>
+  <nav class="ch-end" id="chEnd" aria-label="Chapter navigation"></nav>
+</main>
+<div class="timeleft hide" id="timeleft"></div>
+<div class="player" id="player" role="region" aria-label="Read aloud" hidden>
+  <div class="pl-info"><span class="pl-k" id="plState">Ready to read</span><span class="pl-t" id="plTitle"></span></div>
+  <div class="pl-ctrls">
+    <button class="iconbtn" id="plBack" aria-label="Back one paragraph" title="Back one paragraph"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM20 6v12l-9-6z"/></svg></button>
+    <button class="iconbtn pl-main" id="plPlay" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" id="plIcon"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="iconbtn" id="plFwd" aria-label="Forward one paragraph" title="Forward one paragraph"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM4 6v12l9-6z"/></svg></button>
+  </div>
+  <div class="pl-opts">
+    <label for="plVoice">Voice <select id="plVoice"></select></label>
+    <label for="plRate">Speed <select id="plRate"><option value="0.8">0.8&times;</option><option value="0.9">0.9&times;</option><option value="1">1&times;</option><option value="1.1">1.1&times;</option><option value="1.25">1.25&times;</option><option value="1.5">1.5&times;</option></select></label>
+    <label for="plAuto"><input type="checkbox" id="plAuto"> Keep going into the next chapter</label>
+    <button class="btn pl-stop" id="plStop">Stop</button>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer left" id="toc" aria-label="Contents" aria-hidden="true">
+  <div class="drawer-h"><h2>Contents</h2><button class="iconbtn" data-close aria-label="Close contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="drawer-b" id="tocBody"></div>
+</aside>
+
+<aside class="drawer right" id="settings" aria-label="Reading settings" aria-hidden="true">
+  <div class="drawer-h"><h2>Reading settings</h2><button class="iconbtn" data-close aria-label="Close settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="drawer-b">
+    <div class="setting"><span class="lab">Theme</span>
+      <div class="swatches" id="setTheme">
+        <button class="swatch" data-v="auto"><i style="background:linear-gradient(135deg,#faf8f4 50%,#1b1c23 50%);color:#c08a1e">A</i>Auto</button>
+        <button class="swatch" data-v="paper"><i style="background:#faf8f4;color:#26221c">A</i>Paper</button>
+        <button class="swatch" data-v="sand"><i style="background:#efe4cd;color:#3a2e21">A</i>Sand</button>
+        <button class="swatch" data-v="dusk"><i style="background:#1b1c23;color:#e7e2d7">A</i>Dusk</button>
+        <button class="swatch" data-v="night"><i style="background:#000;color:#b8b2a7">A</i>Night</button>
+      </div>
+    </div>
+    <div class="setting"><span class="lab">Typeface</span>
+      <div class="fontpick" id="setFont">
+        <button data-v="literata" style="font-family:Literata,Georgia,serif">Literata<small>Made for e-reading</small></button>
+        <button data-v="lora" style="font-family:Lora,Georgia,serif">Lora<small>Soft and warm</small></button>
+        <button data-v="garamond" style="font-family:'EB Garamond',Georgia,serif">Garamond<small>Classic book</small></button>
+        <button data-v="atkinson" style="font-family:'Atkinson Hyperlegible',system-ui,sans-serif">Atkinson<small>Easiest to read</small></button>
+      </div>
+    </div>
+    <div class="setting"><label for="setSize">Text size</label>
+      <div class="range"><input type="range" id="setSize" min="15" max="30" step="1"><output id="outSize" for="setSize"></output></div>
+    </div>
+    <div class="setting"><span class="lab">Line spacing</span>
+      <div class="seg" id="setLh"><button data-v="1.5">Tight</button><button data-v="1.7">Normal</button><button data-v="1.95">Loose</button></div>
+    </div>
+    <div class="setting"><span class="lab">Page width</span>
+      <div class="seg" id="setWidth"><button data-v="30em">Narrow</button><button data-v="36em">Medium</button><button data-v="44em">Wide</button></div>
+    </div>
+    <div class="setting"><span class="lab">Paragraphs</span>
+      <div class="seg" id="setPara"><button data-v="book">Indented</button><button data-v="web">Spaced</button></div>
+    </div>
+    <div class="setting"><span class="lab">Alignment</span>
+      <div class="seg" id="setAlign"><button data-v="left">Ragged</button><button data-v="justify">Justified</button></div>
+    </div>
+  </div>
+</aside>
+
+<aside class="drawer right" id="search" aria-label="Search" aria-hidden="true">
+  <div class="drawer-h"><h2>Search</h2><button class="iconbtn" data-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <form class="searchbox" id="searchForm"><input id="searchInput" type="search" placeholder="A name, a place, a line…" autocomplete="off" aria-label="Search text"></form>
+  <div class="drawer-b"><ul class="results" id="results"></ul><p class="muted" id="searchNote">Type at least three letters to search every chapter.</p></div>
+</aside>
+
+<div class="pop" id="pop" role="dialog" aria-label="Story source" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var WPM = 238;
+
+/* ---------- small helpers ---------- */
+function $(id){ return document.getElementById(id); }
+var LS = {
+  get: function(k, d){ try{ var v = localStorage.getItem("ss:" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set: function(k, v){ try{ localStorage.setItem("ss:" + k, JSON.stringify(v)); }catch(e){} }
+};
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function smart(s, prev){
+  var out = "";
+  for (var i = 0; i < s.length; i++){
+    var c = s[i];
+    if (c === '"'){ c = /[\s(\[—–\-]/.test(prev) ? "“" : "”"; }
+    else if (c === "'"){ c = /[\s(\[—–\-“]/.test(prev) ? "‘" : "’"; }
+    out += c;
+    if (c !== "*") prev = c;
+  }
+  return [out, prev];
+}
+var NUMS = (function(){ var o = {}, u = ["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"], t = {20:"twenty",30:"thirty",40:"forty",50:"fifty"}; for (var n = 1; n < 60; n++){ var w = n < 20 ? u[n] : t[n - n % 10] + (n % 10 ? "-" + u[n % 10] : ""); o[w] = n; } return o; })();
+function fmtMin(m){ if (m < 60) return m + " min"; var h = Math.floor(m/60), r = m % 60; return h + " h" + (r ? " " + r + " min" : ""); }
+function fmtAgo(t){
+  var s = Math.round((Date.now() - t)/1000);
+  if (s < 60) return "just now";
+  if (s < 3600) return Math.round(s/60) + " min ago";
+  if (s < 86400) return Math.round(s/3600) + " h ago";
+  return new Date(t).toLocaleDateString(undefined, {month:"short", day:"numeric"});
+}
+function toast(msg){ var t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("on"); }, 4200); }
+
+/* ---------- parsing: markdown copy ---------- */
+function mdInline(line){
+  var s = esc(smart(line, " ")[0]);
+  return s.replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>")
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.+?)\*/g, "<em>$1</em>");
+}
+function mdToBlocks(md){
+  var out = [], lines = md.split(/\r?\n/);
+  for (var i = 0; i < lines.length; i++){
+    var line = lines[i].trim();
+    if (!line) continue;
+    line = line.replace(/\\([\\`*_{}\[\]()#+\-.!>])/g, "$1");
+    if (/^(\*\s*){3,}$|^-{3,}$|^_{3,}$/.test(line)){ out.push({hr:true, text:""}); continue; }
+    var h = 0, m = line.match(/^(#{1,6})\s+(.*)$/);
+    if (m){ h = m[1].length; line = m[2]; }
+    var plain = line.replace(/\*+/g, "").trim();
+    out.push({ h:h, text:plain, html: h ? esc(smart(plain, " ")[0]) : mdInline(line), bold: /^\*\*[\s\S]*\*\*$/.test(line) });
+  }
+  return out;
+}
+
+/* ---------- story model ---------- */
+var HEAD_RE = /^(part|chapter|epilogue|prologue|interlude)\b/i;
+function buildModel(blocks){
+  var sections = [], sec = null, ch = null, curBook = "";
+  function newSec(title){ sec = { title:title, chapters:[], book:curBook }; sections.push(sec); ch = null; }
+  blocks.forEach(function(b){
+    var t = (b.text || "").trim();
+    if (!t && !b.hr) return;
+    var isHead = b.h > 0 || (b.bold && t.length < 140 && HEAD_RE.test(t));
+    if (isHead){
+      t = smart(t, " ")[0];
+      if (/^sun[\s\-‐-—]?seeker$/i.test(t)) return;
+      if (/^book\b/i.test(t)){ curBook = t; return; }
+      if (/^part\b/i.test(t)){ newSec(t); return; }
+      if (!sec) newSec("Prologue");
+      ch = { title:t, blocks: sec.chapters.length ? [] : (sec.intro || []) }; sec.chapters.push(ch); return;
+    }
+    if (!b.hr && /^[\s*~•◆◇·#=\-\u2013\u2014]{1,15}$/.test(t)){ b = {hr:true, text:""}; }
+    var dv = t.match(/^[\u2014\u2013]\s*(.+?)\s*[\u2014\u2013]$/);
+    if (dv && sec){ if (sec.chapters.length) newSec(sec.title); sec.halfName = smart(dv[1], " ")[0]; return; }
+    if (!sec) newSec("Prologue");
+    if (!ch){
+      var hx = t.match(/^\(?\s*(first|second|third|fourth|fifth)\s+half\s*[:,\u2014\u2013-]?\s*(.*?)\s*\)?\.?$/i);
+      if (hx){ sec.halfWord = hx[1]; if (hx[2]) sec.halfName = smart(hx[2], " ")[0]; return; }
+      (sec.intro = sec.intro || []).push(b); return;
+    }
+    if (/^end of part\b/i.test(t)){
+      b.end = true;
+      var hm = t.match(/first half[:,]?\s*(.*?)\.?$/i);
+      if (hm && hm[1] && !sec.halfName) sec.halfName = smart(hm[1].replace(/^[:\s]+/, ""), " ")[0];
+    }
+    ch.blocks.push(b);
+  });
+  sections = sections.filter(function(s){ return s.chapters.length; });
+
+  var parts = [], partMap = {}, chapters = [], byId = {};
+  sections.forEach(function(s, si){
+    s.id = "s" + (si + 1);
+    var m = s.title.match(/^part\s+([\w\-]+)\s*[:.—–-]?\s*(.*)$/i);
+    var word = m ? m[1].toLowerCase() : "";
+    s.num = m ? (NUMS[word] || parseInt(word, 10) || null) : null;
+    s.name = m ? (m[2] || s.title) : s.title;
+    var key = (s.num || "") + "|" + s.name.toLowerCase();
+    if (!partMap[key]){ partMap[key] = { key:key, num:s.num, name:s.name, title:s.title, book:s.book || "", sections:[] }; parts.push(partMap[key]); }
+    var part = partMap[key]; s.part = part; part.sections.push(s);
+  });
+  parts.forEach(function(p){
+    var labels = ["First half", "Second half", "Third section", "Fourth section", "Fifth section"];
+    p.sections.forEach(function(s, i){
+      if (s.halfName && !s.halfWord){ s.half = s.halfName; return; }
+      s.half = s.halfWord ? s.halfWord.charAt(0).toUpperCase() + s.halfWord.slice(1).toLowerCase() + " half" : (p.sections.length > 1 ? (labels[i] || ("Section " + (i+1))) : "");
+      if (s.half && s.halfName) s.half += " · " + s.halfName;
+    });
+  });
+  sections.forEach(function(s){
+    s.chapters.forEach(function(c, ci){
+      c.id = s.id + "-c" + (ci + 1);
+      c.sec = s;
+      var m = c.title.match(/^([^:]+?):\s*(.+)$/);
+      c.kicker = m ? m[1] : ""; c.name = m ? m[2] : c.title;
+      var words = 0; c.blocks.forEach(function(b){ if (b.text) words += b.text.split(/\s+/).length; });
+      c.words = words; c.mins = Math.max(1, Math.round(words / WPM));
+      c.sig = c.blocks.length + ":" + words;
+      c.index = chapters.length; chapters.push(c); byId[c.id] = c.index;
+    });
+  });
+  var totalWords = chapters.reduce(function(a, c){ return a + c.words; }, 0);
+  return { sections:sections, parts:parts, chapters:chapters, byId:byId, words:totalWords };
+}
+
+/* ---------- state ---------- */
+var model = null, source = { kind:"none" }, cur = -1, view = "home";
+var progress = LS.get("progress", {});   // chapterId -> furthest fraction
+var lastPos = LS.get("pos", null);        // {id, frac}
+var settings = Object.assign({ theme:"auto", font:"literata", size:20, lh:"1.7", width:"36em", para:"book", align:"left" }, LS.get("settings", {}));
+var FONTS = { literata:'"Literata", Georgia, serif', lora:'"Lora", Georgia, serif', garamond:'"EB Garamond", Garamond, Georgia, serif', atkinson:'"Atkinson Hyperlegible", system-ui, sans-serif' };
+
+function isRead(c){ return (progress[c.id] || 0) >= 0.95; }
+function partLabel(s){ return s.part.num ? "Part " + s.part.num : s.part.title; }
+
+/* ---------- settings ---------- */
+function applySettings(){
+  var root = document.documentElement;
+  if (settings.theme === "auto") root.removeAttribute("data-reader"); else root.setAttribute("data-reader", settings.theme);
+  root.style.setProperty("--read", FONTS[settings.font] || FONTS.literata);
+  root.style.setProperty("--fs", settings.size + "px");
+  root.style.setProperty("--lh", settings.lh);
+  root.style.setProperty("--measure", settings.width);
+  $("prose").setAttribute("data-para", settings.para);
+  $("prose").setAttribute("data-align", settings.align);
+  $("setSize").value = settings.size; $("outSize").textContent = settings.size + "px";
+  [["setTheme","theme"],["setFont","font"],["setLh","lh"],["setWidth","width"],["setPara","para"],["setAlign","align"]].forEach(function(pair){
+    $(pair[0]).querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.v === String(settings[pair[1]]))); });
+  });
+  LS.set("settings", settings);
+}
+[["setTheme","theme"],["setFont","font"],["setLh","lh"],["setWidth","width"],["setPara","para"],["setAlign","align"]].forEach(function(pair){
+  $(pair[0]).addEventListener("click", function(e){
+    var b = e.target.closest("button[data-v]"); if (!b) return;
+    var frac = view === "read" ? scrollFrac() : 0;
+    settings[pair[1]] = b.dataset.v; applySettings();
+    if (view === "read") restoreFrac(frac);
+  });
+});
+$("setSize").addEventListener("input", function(e){
+  var frac = view === "read" ? scrollFrac() : 0;
+  settings.size = +e.target.value; applySettings();
+  if (view === "read") restoreFrac(frac);
+});
+
+/* ---------- drawers ---------- */
+var openDrawer = null;
+function showDrawer(id){
+  closeDrawers();
+  var d = $(id); d.classList.add("on"); d.setAttribute("aria-hidden", "false");
+  $("scrim").classList.add("on"); openDrawer = id;
+  if (id === "toc"){ renderToc(); var c = d.querySelector('[aria-current="true"]'); if (c) c.scrollIntoView({block:"center"}); }
+  if (id === "search") setTimeout(function(){ $("searchInput").focus(); }, 50);
+  else { var f = d.querySelector("[data-close]"); if (f) f.focus(); }
+}
+function closeDrawers(){
+  ["toc","settings","search"].forEach(function(id){ $(id).classList.remove("on"); $(id).setAttribute("aria-hidden", "true"); });
+  $("scrim").classList.remove("on"); openDrawer = null; $("pop").hidden = true;
+}
+$("scrim").addEventListener("click", closeDrawers);
+document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", closeDrawers); });
+$("btnToc").addEventListener("click", function(){ openDrawer === "toc" ? closeDrawers() : showDrawer("toc"); });
+$("btnType").addEventListener("click", function(){ openDrawer === "settings" ? closeDrawers() : showDrawer("settings"); });
+$("btnSearch").addEventListener("click", function(){ openDrawer === "search" ? closeDrawers() : showDrawer("search"); });
+$("btnHome").addEventListener("click", goHome);
+$("barTitle").addEventListener("click", goHome);
+if (!document.fullscreenEnabled) $("btnFull").hidden = true;
+$("btnFull").addEventListener("click", function(){
+  try{
+    if (document.fullscreenElement) document.exitFullscreen().catch(function(){});
+    else document.documentElement.requestFullscreen().catch(function(){ toast("Full screen isn't allowed in this view."); });
+  }catch(e){ toast("Full screen isn't allowed in this view."); }
+});
+
+/* ---------- parts list (library + contents) ---------- */
+var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+function partsHTML(openKey){
+  var lastBook = null;
+  return '<div class="parts">' + model.parts.map(function(p){
+    var bh = (p.book && p.book !== lastBook) ? '<h3 class="bookh">' + esc(p.book) + '</h3>' : ''; lastBook = p.book;
+    var chs = []; p.sections.forEach(function(s){ chs = chs.concat(s.chapters); });
+    var done = chs.filter(isRead).length, words = chs.reduce(function(a,c){ return a + c.words; }, 0);
+    var pct = Math.round(done / chs.length * 100);
+    var open = openKey && p.key === openKey;
+    return bh + '<details class="part"' + (open ? " open" : "") + '><summary>' +
+      '<span class="numeral">' + (p.num || "•") + '</span>' +
+      '<span><div class="pt">' + esc(p.name) + '</div><div class="pm">' + chs.length + ' chapters · ' + fmtMin(Math.round(words / WPM)) + (done ? ' · ' + done + ' read' : '') + '</div></span>' +
+      '<span class="pend"><span class="pbar"><span class="bar-mini"><i style="width:' + pct + '%"></i></span></span>' + CHEV + '</span>' +
+      '</summary>' + p.sections.map(function(s){
+        return '<div class="half">' + (s.half ? '<h3>' + esc(s.half) + '</h3>' : '') + '<ul class="chlist">' + s.chapters.map(function(c){
+          var pr = progress[c.id] || 0;
+          return '<li><button data-ch="' + c.index + '"' + (c.index === cur && view === "read" ? ' aria-current="true"' : '') + '>' +
+            '<span>' + esc(c.title) + '</span><span class="ck">' + c.mins + ' min</span>' +
+            '<span class="rd' + (pr > 0.02 && pr < 0.95 ? ' part-read' : '') + '" aria-label="' + (isRead(c) ? 'Read' : pr > 0.02 ? 'Started' : 'Unread') + '">' + (isRead(c) ? '✓' : pr > 0.02 ? '◐' : '') + '</span></button></li>';
+        }).join("") + '</ul></div>';
+      }).join("") + '</details>';
+  }).join("") + '</div>';
+}
+function onChapterClick(e){ var b = e.target.closest("button[data-ch]"); if (!b) return; closeDrawers(); go(+b.dataset.ch); }
+$("tocBody").addEventListener("click", onChapterClick);
+$("home").addEventListener("click", onChapterClick);
+function renderToc(){
+  if (!model) return;
+  var key = cur >= 0 ? model.chapters[cur].sec.part.key : (model.parts[0] && model.parts[0].key);
+  $("tocBody").innerHTML = partsHTML(key);
+}
+
+/* ---------- library view ---------- */
+function renderHome(){
+  if (!model) return;
+  var m = model, cont = lastPos && m.byId[lastPos.id] != null ? m.chapters[m.byId[lastPos.id]] : null;
+  if (cont && isRead(cont) && cont.index + 1 < m.chapters.length){ cont = m.chapters[cont.index + 1]; }
+  var newest = m.chapters[m.chapters.length - 1];
+  var readCount = m.chapters.filter(isRead).length;
+  var html = '<section class="hero"><div class="sun" aria-hidden="true"></div><div>' +
+    '<h1>Sun-Seeker</h1>' +
+    '<p>S’anh Tia, a Seeker of the Sun, and the town of Sunwell in the deep Sagolii.</p>' +
+    '<div class="stats"><span><b>' + m.parts.length + '</b> parts</span><span><b>' + m.chapters.length + '</b> chapters</span><span><b>' + Math.round(m.words / 1000) + 'k</b> words</span><span>about <b>' + Math.round(m.words / WPM / 60) + ' hours</b> of reading</span>' + (readCount ? '<span><b>' + readCount + '</b> read</span>' : '') + '</div>' +
+    '</div></section>';
+  html += '<section class="cards">';
+  if (cont){
+    var pr = Math.round((progress[cont.id] || 0) * 100);
+    html += '<button class="card primary" data-ch="' + cont.index + '"><span class="k">' + (pr > 2 ? 'Continue reading' : 'Up next') + '</span><span class="ttl">' + esc(cont.title) + '</span><span class="sub">' + esc(partLabel(cont.sec) + (cont.sec.half ? ' · ' + cont.sec.half : '')) + (pr > 2 ? ' · ' + pr + '% through' : '') + '</span>' + (pr > 2 ? '<span class="bar-mini"><i style="width:' + pr + '%"></i></span>' : '') + '</button>';
+  } else {
+    var first = m.chapters[0];
+    html += '<button class="card primary" data-ch="0"><span class="k">Start reading</span><span class="ttl">' + esc(first.title) + '</span><span class="sub">' + esc(first.sec.title) + '</span></button>';
+  }
+  html += '<button class="card" data-ch="' + newest.index + '"><span class="k">Newest chapter</span><span class="ttl">' + esc(newest.title) + '</span><span class="sub">' + esc(partLabel(newest.sec) + (newest.sec.half ? ' · ' + newest.sec.half : '') + ' · ' + newest.mins + ' min') + '</span></button>';
+  html += '</section>';
+  html += sourceNoticeHTML();
+  html += '<section><div class="sect-h"><h2>Parts</h2><span>Tap a part to see its chapters</span></div>' + partsHTML(cont ? cont.sec.part.key : null) + '</section>';
+  $("home").innerHTML = html;
+}
+function sourceNoticeHTML(){
+  if (source.kind !== "error") return "";
+  return '<p class="notice">' + esc(source.detail) + ' <a href="#" data-sync>Try again</a></p>';
+}
+$("home").addEventListener("click", function(e){ var a = e.target.closest("[data-sync]"); if (a){ e.preventDefault(); refresh(true); } });
+
+/* ---------- reading view ---------- */
+function chapterHTML(c){
+  var s = c.sec;
+  var kick = (s.book ? esc(s.book) + "<br>" : "") + esc(partLabel(s) + (s.part.num ? " · " + s.part.name : "")) + (s.half ? "<br>" + esc(s.half) : "");
+  var head = '<header class="ch-head"><p class="ch-kicker">' + kick + '</p><h1 class="ch-title">' + (c.kicker ? '<span class="ch-num">' + esc(c.kicker) + '</span>' : '') + esc(c.name) + '</h1><div class="ch-meta">' + c.mins + ' min read · ' + c.words.toLocaleString() + ' words</div></header>';
+  var body = c.blocks.map(function(b, i){
+    if (b.hr) return '<div class="scene" aria-hidden="true">✦ ✦ ✦</div>';
+    var cls = b.end ? "endmark" : (b.center ? "c" : "");
+    return '<p id="p' + i + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + b.html + '</p>';
+  }).join("");
+  return head + body;
+}
+function navHTML(c){
+  var prev = model.chapters[c.index - 1], next = model.chapters[c.index + 1];
+  var h = '<div class="ornament" aria-hidden="true">✦ ✦ ✦</div><div class="navrow">';
+  h += prev ? '<button class="card" data-go="' + prev.index + '"><span class="k">← Previous</span><span class="ttl">' + esc(prev.title) + '</span></button>' : '<span></span>';
+  h += next ? '<button class="card next primary" data-go="' + next.index + '"><span class="k">Next →</span><span class="ttl">' + esc(next.title) + '</span><span class="sub">' + esc(next.sec !== c.sec ? (next.sec.title + (next.sec.half ? " · " + next.sec.half : "")) : next.mins + " min") + '</span></button>'
+            : '<div class="card next" style="cursor:default"><span class="k">You’re caught up</span><span class="ttl">That’s the newest chapter</span><span class="sub">New parts appear here as soon as they’re in the Google Doc.</span></div>';
+  return h + '</div><div class="btnrow" style="justify-content:center; margin-top:10px"><button class="btn" data-home>Back to library</button></div>';
+}
+$("chEnd").addEventListener("click", function(e){
+  var b = e.target.closest("[data-go]"); if (b){ go(+b.dataset.go); return; }
+  if (e.target.closest("[data-home]")) goHome();
+});
+
+function scrollFrac(){ var max = document.documentElement.scrollHeight - innerHeight; return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 1; }
+function restoreFrac(f){ requestAnimationFrame(function(){ var max = document.documentElement.scrollHeight - innerHeight; scrollTo(0, Math.round(f * max)); }); }
+
+function renderChapter(idx, opts){
+  opts = opts || {};
+  var c = model.chapters[idx]; if (!c) return;
+  cur = idx; view = "read";
+  $("home").hidden = true; $("reader").hidden = false;
+  $("prose").innerHTML = chapterHTML(c);
+  $("chEnd").innerHTML = navHTML(c);
+  $("barSub").textContent = partLabel(c.sec) + " · " + c.title;
+  document.title = c.name + " · Sun-Seeker";
+  $("bar").classList.remove("hide");
+  if (opts.para != null){
+    var el = $("p" + opts.para);
+    if (el){ requestAnimationFrame(function(){ el.scrollIntoView({block:"center"}); el.classList.add("flash"); }); }
+  } else {
+    var f = opts.frac != null ? opts.frac : LS.get("posFrac:" + c.id, progress[c.id] || 0);
+    if (f >= 0.95 && opts.frac == null) f = 0;
+    if (f > 0.01) restoreFrac(f); else scrollTo(0, 0);
+  }
+  lastPos = { id:c.id, frac: progress[c.id] || 0 }; LS.set("pos", lastPos);
+  setTimeout(onScroll, 60);
+  if (typeof Narr !== "undefined") Narr.onRender(idx);
+}
+var pendingOpts = null;
+function go(idx, opts){
+  var c = model && model.chapters[idx]; if (!c) return;
+  pendingOpts = opts || null;
+  if (location.hash.slice(1) === c.id) route(); else location.hash = c.id;
+}
+function goHome(){
+  closeDrawers();
+  if (location.hash && location.hash !== "#library"){ try{ history.pushState(null, "", location.pathname + location.search + "#library"); }catch(e){ location.hash = "library"; return; } }
+  showHome();
+}
+function showHome(){
+  if (typeof Narr !== "undefined") Narr.close();
+  view = "home"; cur = -1;
+  $("reader").hidden = true; $("home").hidden = false;
+  $("barSub").textContent = "Library"; document.title = "Sun-Seeker";
+  $("progress").style.width = "0"; $("timeleft").classList.add("hide");
+  $("bar").classList.remove("hide");
+  renderHome(); scrollTo(0, 0);
+}
+function route(){
+  if (!model) return;
+  var id = location.hash.slice(1), idx = model.byId[id];
+  var opts = pendingOpts; pendingOpts = null;
+  if (idx != null) renderChapter(idx, opts || {}); else showHome();
+}
+window.addEventListener("hashchange", route);
+window.addEventListener("popstate", route);
+
+/* ---------- scroll tracking ---------- */
+var lastY = 0, ticking = false, saveT = null;
+function onScroll(){
+  ticking = false;
+  var y = scrollY;
+  if (view === "read" && !openDrawer){
+    if (y > lastY + 6 && y > 160) $("bar").classList.add("hide");
+    else if (y < lastY - 6) $("bar").classList.remove("hide");
+  }
+  lastY = y;
+  if (view !== "read" || cur < 0) return;
+  var c = model.chapters[cur], f = scrollFrac();
+  $("progress").style.width = (f * 100) + "%";
+  var left = Math.max(0, Math.round(c.mins * (1 - f)));
+  var tl = $("timeleft");
+  tl.textContent = f >= 0.98 ? "End of chapter" : (left < 1 ? "Less than a minute left" : left + " min left in chapter");
+  tl.classList.toggle("hide", y < 120);
+  if (f > (progress[c.id] || 0)){ progress[c.id] = Math.round(f * 1000) / 1000; }
+  lastPos = { id:c.id, frac:f };
+  clearTimeout(saveT); saveT = setTimeout(function(){ LS.set("progress", progress); LS.set("pos", lastPos); LS.set("posFrac:" + c.id, f); }, 300);
+}
+window.addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+$("reader").addEventListener("click", function(e){
+  if (e.target.closest("a,button")) return;
+  var sel = window.getSelection && String(window.getSelection());
+  if (sel) return;
+  if (matchMedia("(pointer: coarse)").matches) $("bar").classList.toggle("hide");
+});
+
+/* ---------- keyboard ---------- */
+document.addEventListener("keydown", function(e){
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "");
+  if (e.key === "Escape"){
+    if (openDrawer || !$("pop").hidden){ e.preventDefault(); closeDrawers(); return; }
+    if (typeof Narr !== "undefined") Narr.escape();
+    return;
+  }
+  if (typing) return;
+  if (e.key === "/"){ e.preventDefault(); showDrawer("search"); return; }
+  if (e.key === "t" || e.key === "T"){ openDrawer === "toc" ? closeDrawers() : showDrawer("toc"); return; }
+  if (view === "read" && !openDrawer){
+    if (e.key === "ArrowRight" && cur + 1 < model.chapters.length){ e.preventDefault(); go(cur + 1); }
+    if (e.key === "ArrowLeft" && cur > 0){ e.preventDefault(); go(cur - 1); }
+  }
+});
+
+/* ---------- search ---------- */
+var searchT = null;
+$("searchForm").addEventListener("submit", function(e){ e.preventDefault(); runSearch(); });
+$("searchInput").addEventListener("input", function(){ clearTimeout(searchT); searchT = setTimeout(runSearch, 220); });
+function runSearch(){
+  var q = $("searchInput").value.trim(), list = $("results"), note = $("searchNote");
+  if (!model || q.length < 3){ list.innerHTML = ""; note.hidden = false; note.textContent = "Type at least three letters to search every chapter."; return; }
+  var norm = function(s){ return s.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"'); };
+  var nq = norm(q), hits = [], total = 0;
+  model.chapters.forEach(function(c){
+    c.blocks.forEach(function(b, i){
+      if (!b.text) return;
+      var t = norm(b.text), at = t.indexOf(nq);
+      if (at < 0) return;
+      total++;
+      if (hits.length < 150) hits.push({ c:c, i:i, text:b.text, at:at });
+    });
+  });
+  note.hidden = hits.length > 0;
+  if (!hits.length){ list.innerHTML = ""; note.textContent = "Nothing found for “" + q + "”."; return; }
+  list.innerHTML = hits.map(function(h){
+    var s = Math.max(0, h.at - 70), e = Math.min(h.text.length, h.at + q.length + 110);
+    var snip = (s > 0 ? "…" : "") + esc(h.text.slice(s, h.at)) + "<mark>" + esc(h.text.slice(h.at, h.at + q.length)) + "</mark>" + esc(h.text.slice(h.at + q.length, e)) + (e < h.text.length ? "…" : "");
+    return '<li><button data-c="' + h.c.index + '" data-p="' + h.i + '"><span class="where">' + esc(partLabel(h.c.sec) + " · " + h.c.title) + '</span><span class="snip">' + snip + '</span></button></li>';
+  }).join("") + (total > hits.length ? '<li class="muted">Showing the first ' + hits.length + ' of ' + total + ' matches.</li>' : '');
+}
+$("results").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-c]"); if (!b) return;
+  closeDrawers(); go(+b.dataset.c, { para:+b.dataset.p });
+});
+
+/* ---------- source status ---------- */
+function fmtDate(iso){ try{ return new Date(iso).toLocaleDateString(undefined, {month:"short", day:"numeric"}); }catch(e){ return ""; } }
+function fmtWhen(iso){ try{ return new Date(iso).toLocaleString(undefined, {month:"long", day:"numeric", hour:"numeric", minute:"2-digit"}); }catch(e){ return ""; } }
+function setSource(s){
+  source = s;
+  var chip = $("chip");
+  chip.dataset.state = s.kind === "ok" ? "live" : s.kind === "checking" ? "checking" : "error";
+  $("chipText").textContent = s.kind === "ok" ? "Updated " + fmtDate(s.meta.updated) : s.kind === "checking" ? "Checking" : "Copy on this device";
+  chip.title = s.kind === "ok" ? "Story updated " + fmtWhen(s.meta.updated) : (s.detail || "");
+  if (!$("pop").hidden) renderPop();
+  if (view === "home" && model) renderHome();
+}
+function renderPop(){
+  var s = source, p = $("pop"), body;
+  if (s.kind === "ok") body = '<h3>From your Sun-Seeker project</h3><p>This is the whole story as saved in your Claude project, through ' + esc(s.meta.through || "the newest part") + '. Last updated ' + esc(fmtWhen(s.meta.updated)) + '.</p><p>When a new part is saved to the project, it’s published here too, and this page picks it up the next time you open it or check for updates.</p>';
+  else if (s.kind === "checking") body = '<h3>Checking for new parts</h3><p>You can keep reading.</p>';
+  else body = '<h3>Reading the copy on this device</h3><p>' + esc(s.detail || "") + '</p>';
+  p.innerHTML = body + '<div class="btnrow"><button class="btn solid" id="popSync"' + (s.kind === "checking" ? " disabled" : "") + '>Check for updates</button></div>';
+  $("popSync").addEventListener("click", function(){ p.hidden = true; refresh(true); });
+}
+$("chip").addEventListener("click", function(e){
+  e.stopPropagation();
+  var p = $("pop"); if (!p.hidden){ p.hidden = true; return; }
+  renderPop(); p.hidden = false;
+});
+document.addEventListener("click", function(e){ if (!$("pop").hidden && !e.target.closest("#pop,#chip")) $("pop").hidden = true; });
+
+/* ---------- copy kept on this device (IndexedDB), for offline reading ---------- */
+function idb(){
+  return new Promise(function(res, rej){
+    try{
+      var r = indexedDB.open("sunseeker-reader", 2);
+      r.onupgradeneeded = function(){ if (!r.result.objectStoreNames.contains("kv")) r.result.createObjectStore("kv"); };
+      r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ rej(r.error); };
+    }catch(e){ rej(e); }
+  });
+}
+function idbGet(k){ return idb().then(function(db){ return new Promise(function(res){ var q = db.transaction("kv").objectStore("kv").get(k); q.onsuccess = function(){ res(q.result || null); }; q.onerror = function(){ res(null); }; }); }).catch(function(){ return null; }); }
+function idbSet(k, v){ return idb().then(function(db){ return new Promise(function(res){ var t = db.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = function(){ res(true); }; t.onerror = function(){ res(false); }; }); }).catch(function(){ return false; }); }
+
+/* ---------- install a model without losing your place ---------- */
+function installModel(m, quiet){
+  var prevId = cur >= 0 && model ? model.chapters[cur].id : null;
+  var prevSig = cur >= 0 && model ? model.chapters[cur].sig : null;
+  var frac = view === "read" ? scrollFrac() : 0;
+  var seen = LS.get("seenCount", 0);
+  model = m;
+  if (!quiet && seen && m.chapters.length > seen){
+    var n = m.chapters.length - seen;
+    toast(n === 1 ? "1 new chapter since your last visit" : n + " new chapters since your last visit");
+  }
+  LS.set("seenCount", m.chapters.length);
+  if (view === "read" && prevId){
+    var idx = m.byId[prevId];
+    if (idx == null){ showHome(); return; }
+    cur = idx;
+    if (m.chapters[idx].sig !== prevSig) renderChapter(idx, { frac:frac });
+    else $("chEnd").innerHTML = navHTML(m.chapters[idx]);
+  } else if (view === "home"){ renderHome(); }
+  if (openDrawer === "toc") renderToc();
+}
+
+/* ---------- loading the story published from the project ---------- */
+function getJSON(u){ return fetch(u, {cache:"no-store"}).then(function(r){ if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
+function getText(u){ return fetch(u, {cache:"no-store"}).then(function(r){ if (!r.ok) throw new Error(u + " " + r.status); return r.text(); }); }
+var currentStamp = null, busy = false;
+function refresh(manual){
+  if (busy) return Promise.resolve(); busy = true;
+  if (manual) setSource({ kind:"checking", meta: source.meta });
+  return getJSON("meta.json").then(function(meta){
+    if (meta.updated === currentStamp && model){
+      setSource({ kind:"ok", meta:meta });
+      if (manual) toast("You’re up to date");
+      return;
+    }
+    var load = (meta.files && meta.files.length)
+      ? Promise.all(meta.files.map(function(f){ return getText(f); })).then(function(a){ return a.join("\n\n"); })
+      : getText("story.md");
+    return load.then(function(md){
+      var m = buildModel(mdToBlocks(md));
+      if (!m.chapters.length) throw new Error("empty");
+      var first = !model;
+      currentStamp = meta.updated;
+      if (first){ model = m; if (!LS.get("seenCount", 0)) LS.set("seenCount", m.chapters.length); else installModel(m); route(); }
+      else installModel(m);
+      setSource({ kind:"ok", meta:meta });
+      idbSet("story", { md:md, meta:meta });
+    });
+  }).catch(function(){
+    if (model){
+      setSource({ kind:"error", meta: source.meta, detail:"Couldn’t reach the published story just now, so you’re reading the copy saved on this device" + (source.meta ? " from " + fmtDate(source.meta.updated) : "") + "." });
+      if (manual) toast("Couldn’t check for updates. Try again in a moment.");
+    }
+    else throw new Error("unreachable");
+  }).then(function(){ busy = false; }, function(e){ busy = false; throw e; });
+}
+document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible" && model) refresh(false); });
+
+/* ---------- read aloud ---------- */
+var Narr = (function(){
+  var prefs = Object.assign({ voice:"", rate:1, auto:true }, LS.get("narr", {}));
+  var CLAUDE_VOICES = [["buttery","Warm"],["airy","Airy"],["glassy","Clear"],["rounded","Rounded"]];
+  var tts = null, claudeOK = false, refused = false, sysVoices = [];
+  var sysOK = ("speechSynthesis" in window) && typeof SpeechSynthesisUtterance !== "undefined";
+  var s = { open:false, playing:false, paused:false, engine:"", chapter:-1, lines:[], idx:0, gen:0, queued:0, advancing:false, advanceTo:-1, fromVisible:false };
+  var hiEl = null;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function noop(){}
+
+  /* voices */
+  function avail(){ return !refused && (claudeOK || sysVoices.length > 0); }
+  function updateButton(){ $("btnListen").hidden = !avail(); }
+  function loadSysVoices(){
+    if (!sysOK) return;
+    try{ sysVoices = speechSynthesis.getVoices().filter(function(v){ return /^en([-_]|$)/i.test(v.lang); }); }catch(e){ sysVoices = []; }
+    fillVoices(); updateButton();
+  }
+  function bestSys(){
+    var pref = [/natural/i, /google us english/i, /samantha/i, /aria|jenny|guy/i, /daniel|karen|moira|serena/i];
+    for (var i = 0; i < pref.length; i++){
+      for (var j = 0; j < sysVoices.length; j++) if (pref[i].test(sysVoices[j].name)) return sysVoices[j];
+    }
+    for (var k = 0; k < sysVoices.length; k++) if (sysVoices[k].localService) return sysVoices[k];
+    return sysVoices[0] || null;
+  }
+  function sysVoiceFor(v){ var uri = v.slice(4); for (var i = 0; i < sysVoices.length; i++) if (sysVoices[i].voiceURI === uri) return sysVoices[i]; return null; }
+  function currentVoice(){
+    var v = prefs.voice || "";
+    if (v.indexOf("claude:") === 0 && claudeOK) return v;
+    if (v.indexOf("sys:") === 0 && sysVoiceFor(v)) return v;
+    if (claudeOK) return "claude:buttery";
+    var b = bestSys(); return b ? "sys:" + b.voiceURI : "";
+  }
+  function engineOf(){ return currentVoice().indexOf("claude:") === 0 ? "claude" : "sys"; }
+  function fillVoices(){
+    var sel = $("plVoice"), html = "";
+    if (claudeOK) html += '<optgroup label="Claude voices">' + CLAUDE_VOICES.map(function(v){ return '<option value="claude:' + v[0] + '">' + v[1] + '</option>'; }).join("") + '</optgroup>';
+    if (sysVoices.length) html += '<optgroup label="This device’s voices">' + sysVoices.map(function(v){ return '<option value="sys:' + esc(v.voiceURI).replace(/"/g, "&quot;") + '">' + esc(v.name) + '</option>'; }).join("") + '</optgroup>';
+    sel.innerHTML = html; sel.value = currentVoice();
+  }
+
+  /* the text, split into lines to speak */
+  function splitText(t, max){
+    if (t.length <= max) return [t];
+    var parts = t.match(/[^.!?…]+[.!?…]+[”’"')\]]*\s*|[^.!?…]+$/g) || [t], out = [], cur = "";
+    parts.forEach(function(p){ if (cur && (cur + p).length > max){ out.push(cur.trim()); cur = ""; } cur += p; });
+    if (cur.trim()) out.push(cur.trim());
+    var res = [];
+    out.forEach(function(x){
+      while (x.length > max){ var cut = x.lastIndexOf(" ", max); if (cut < max / 2) cut = max; res.push(x.slice(0, cut).trim()); x = x.slice(cut).trim(); }
+      if (x) res.push(x);
+    });
+    return res;
+  }
+  function buildLines(c, engine){
+    var max = engine === "claude" ? 1800 : 240, out = [];
+    out.push({ p:-1, text: c.kicker ? c.kicker + ". " + c.name + "." : c.name + "." });
+    c.blocks.forEach(function(b, i){
+      if (b.hr || !b.text) return;
+      var txt = b.text.replace(/\s+/g, " ").trim();
+      if (!txt) return;
+      splitText(txt, max).forEach(function(part){ out.push({ p:i, text:part }); });
+    });
+    return out;
+  }
+  function lineForPara(p){ for (var i = 0; i < s.lines.length; i++) if (s.lines[i].p === p) return i; return 0; }
+  function visibleLine(){
+    if (scrollY < 150) return 0;
+    var els = $("prose").querySelectorAll("p[id]");
+    for (var i = 0; i < els.length; i++){
+      var r = els[i].getBoundingClientRect();
+      if (r.bottom > 80) return lineForPara(+els[i].id.slice(1));
+    }
+    return 0;
+  }
+
+  /* following along on the page */
+  function inView(el){ var r = el.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight - 140; }
+  function clearHi(){ if (hiEl) hiEl.classList.remove("speaking"); hiEl = null; }
+  function highlight(i){
+    var l = s.lines[i]; if (!l) return;
+    s.idx = i;
+    var el = l.p >= 0 ? $("p" + l.p) : $("prose").querySelector(".ch-title");
+    renderPlayer();
+    if (!el || el === hiEl) return;
+    var follow = !hiEl || inView(hiEl);
+    clearHi(); hiEl = el; el.classList.add("speaking");
+    if (follow && !inView(el)) el.scrollIntoView({ block:"center", behavior: reduce ? "auto" : "smooth" });
+  }
+
+  /* Claude voice */
+  function claudeName(){ return currentVoice().slice(7) || "buttery"; }
+  function nextBatch(n){
+    var b = [];
+    while (b.length < n && s.queued < s.lines.length){ b.push({ text:s.lines[s.queued].text, id:"L" + s.queued }); s.queued++; }
+    return b;
+  }
+  function sendBatch(fresh, g){
+    var batch = nextBatch(fresh ? 25 : 30);
+    if (!batch.length) return;
+    var last = s.queued >= s.lines.length;
+    var opts = { voice: claudeName(), rate: prefs.rate, language: "en" };
+    var p = fresh ? tts.speak(batch, opts) : tts.add(batch, opts);
+    p.then(function(){ if (g === s.gen && last) chapterDone(); }, function(err){ if (g === s.gen) claudeError(err); });
+  }
+  function claudeStart(from){ var g = ++s.gen; s.queued = from; sendBatch(true, g); }
+  function claudeError(err){
+    var code = (err && err.code) || "upstream_error";
+    if (code === "stopped") return;
+    s.playing = false; s.paused = false; renderPlayer();
+    if (code === "not_granted"){ refuse(); return; }
+    if (code === "no_gesture") toast("Press play to start reading.");
+    else if (code === "busy") toast("Claude is using the microphone. Try again in a moment.");
+    else if (code === "rate_limited") toast("Reading aloud has reached its limit for now. Try again later, or pick one of this device’s voices.");
+    else if (code === "unavailable") toast("Claude’s voices aren’t available right now. Pick one of this device’s voices instead.");
+    else if (code !== "invalid_argument") toast("The voice stopped unexpectedly. Press play to pick up where it left off.");
+  }
+  function onClaudeState(e){
+    if (s.engine !== "claude") return;
+    if (e.state === "idle"){
+      s.playing = false; s.paused = false;
+      if (e.reason === "not_granted"){ refuse(); return; }
+      if (e.reason === "unavailable") toast("Claude’s voices aren’t available right now. Pick one of this device’s voices instead.");
+      if (e.reason === "rate_limited") toast("Reading aloud has reached its limit for now. Try again later.");
+      if (e.reason === "upstream_error") toast("The voice stopped unexpectedly. Press play to pick up where it left off.");
+    } else {
+      s.paused = e.state === "paused"; s.playing = !s.paused;
+    }
+    renderPlayer();
+  }
+  function onClaudeLine(e){
+    if (s.engine !== "claude" || !e.id) return;
+    var i = +String(e.id).slice(1);
+    if (!(i >= 0)) return;
+    highlight(i);
+    if (s.queued < s.lines.length && s.queued - i < 10) sendBatch(false, s.gen);
+  }
+
+  /* this device's voice */
+  function sysStart(from){ var g = ++s.gen; try{ speechSynthesis.cancel(); }catch(e){} setTimeout(function(){ sysSpeak(from, g); }, 60); }
+  function sysSpeak(i, g){
+    if (g !== s.gen) return;
+    if (i >= s.lines.length){ chapterDone(); return; }
+    var u = new SpeechSynthesisUtterance(s.lines[i].text);
+    var v = sysVoiceFor(currentVoice());
+    if (v){ u.voice = v; u.lang = v.lang; } else u.lang = "en-US";
+    u.rate = prefs.rate;
+    u.onstart = function(){ if (g === s.gen){ s.playing = true; s.paused = false; highlight(i); } };
+    u.onend = function(){ if (g === s.gen) sysSpeak(i + 1, g); };
+    u.onerror = function(e){
+      if (g !== s.gen || e.error === "interrupted" || e.error === "canceled") return;
+      s.playing = false; renderPlayer();
+      toast("This device’s voice stopped. Press play to pick up where it left off.");
+    };
+    s.idx = i; s.playing = true;
+    try{ speechSynthesis.speak(u); }catch(err){ s.playing = false; renderPlayer(); toast("This device can’t read aloud right now."); }
+  }
+
+  /* shared controls */
+  function startChapter(ch, from){
+    var c = model.chapters[ch]; if (!c) return;
+    var next = engineOf();
+    s.gen++;
+    if (sysOK){ try{ speechSynthesis.cancel(); }catch(e){} }
+    if (tts && s.engine === "claude" && next !== "claude") tts.stop().catch(noop);
+    s.engine = next; s.chapter = ch; s.lines = buildLines(c, s.engine);
+    if (from === -1) from = visibleLine();
+    s.idx = Math.max(0, Math.min(from || 0, s.lines.length - 1));
+    clearHi(); openPlayer();
+    s.playing = true; s.paused = false;
+    highlight(s.idx);
+    if (s.engine === "claude") claudeStart(s.idx); else sysStart(s.idx);
+  }
+  function stopSound(){
+    s.gen++;
+    if (tts && s.engine === "claude") tts.stop().catch(noop);
+    if (sysOK){ try{ speechSynthesis.cancel(); }catch(e){} }
+  }
+  function chapterDone(){
+    var c = model.chapters[s.chapter];
+    if (c){ progress[c.id] = 1; LS.set("progress", progress); }
+    s.playing = false; s.paused = false; clearHi();
+    if (prefs.auto && s.chapter + 1 < model.chapters.length){
+      s.advancing = true; s.advanceTo = s.chapter + 1; s.fromVisible = false;
+      renderPlayer(); go(s.advanceTo);
+    } else {
+      renderPlayer();
+      toast(s.chapter + 1 < model.chapters.length ? "End of chapter" : "That’s the newest chapter. You’re caught up.");
+    }
+  }
+  function openPlayer(){
+    s.open = true; $("player").hidden = false; document.body.classList.add("listening");
+    $("plRate").value = String(prefs.rate); $("plAuto").checked = !!prefs.auto; fillVoices();
+    renderPlayer();
+  }
+  function close(){
+    if (!s.open) return;
+    stopSound(); clearHi();
+    s.open = false; s.playing = false; s.paused = false; s.advancing = false;
+    $("player").hidden = true; document.body.classList.remove("listening");
+  }
+  function refuse(){
+    refused = true; close(); updateButton();
+    toast("Reading aloud is turned off for this page. You can turn it back on from the page’s Permissions menu.");
+  }
+  var PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+  function renderPlayer(){
+    if (!s.open) return;
+    var c = model && model.chapters[s.chapter >= 0 ? s.chapter : cur];
+    $("plTitle").textContent = c ? c.title : "";
+    var st = s.advancing ? "Turning the page…" : s.playing ? "Reading aloud" : s.paused ? "Paused" : "Ready to read";
+    if (s.playing && s.lines.length > 1) st += " · " + Math.round(s.idx / (s.lines.length - 1) * 100) + "%";
+    $("plState").textContent = st;
+    $("plIcon").innerHTML = s.playing ? PAUSE : PLAY;
+    $("plPlay").setAttribute("aria-label", s.playing ? "Pause" : "Play");
+  }
+  function playPause(){
+    if (cur < 0) return;
+    if (s.playing){
+      if (s.engine === "claude"){ s.playing = false; s.paused = true; tts.pause().catch(noop); }
+      else { s.gen++; try{ speechSynthesis.cancel(); }catch(e){} s.playing = false; s.paused = true; }
+      renderPlayer(); return;
+    }
+    if (s.paused && s.engine === "claude" && s.chapter === cur && engineOf() === "claude"){
+      s.playing = true; s.paused = false; renderPlayer();
+      tts.resume().catch(function(){ startChapter(cur, lineIdxNow()); });
+      return;
+    }
+    startChapter(cur, s.chapter === cur && s.lines.length ? lineIdxNow() : -1);
+  }
+  function lineIdxNow(){ return s.engine === engineOf() ? s.idx : paraToLine(s.lines[s.idx] ? s.lines[s.idx].p : -1); }
+  function paraToLine(p){ var c = model.chapters[s.chapter]; if (!c) return 0; var lines = buildLines(c, engineOf()); for (var i = 0; i < lines.length; i++) if (lines[i].p === p) return i; return 0; }
+  function paraStart(i){ var p = s.lines[i] ? s.lines[i].p : -1; while (i > 0 && s.lines[i - 1].p === p) i--; return i; }
+  function skip(dir){
+    if (cur < 0) return;
+    if (s.chapter !== cur || !s.lines.length){ startChapter(cur, -1); return; }
+    var i = paraStart(s.idx);
+    if (dir > 0){ var p = s.lines[i].p; while (i < s.lines.length && s.lines[i].p === p) i++; if (i >= s.lines.length) i = s.lines.length - 1; }
+    else if (i > 0){ i = paraStart(i - 1); }
+    startChapter(cur, i);
+  }
+
+  /* wiring */
+  $("btnListen").addEventListener("click", function(){
+    closeDrawers();
+    if (view === "read"){
+      if (s.open && (s.playing || s.paused)) { $("plPlay").focus(); return; }
+      startChapter(cur, -1); return;
+    }
+    var target = lastPos && model && model.byId[lastPos.id] != null ? model.byId[lastPos.id] : 0;
+    openPlayer(); s.advancing = true; s.advanceTo = target; s.fromVisible = true; renderPlayer();
+    go(target);
+  });
+  $("plPlay").addEventListener("click", playPause);
+  $("plBack").addEventListener("click", function(){ skip(-1); });
+  $("plFwd").addEventListener("click", function(){ skip(1); });
+  $("plStop").addEventListener("click", close);
+  $("plAuto").addEventListener("change", function(e){ prefs.auto = e.target.checked; LS.set("narr", prefs); });
+  $("plRate").addEventListener("change", function(e){
+    prefs.rate = +e.target.value; LS.set("narr", prefs);
+    if (s.engine === "claude" && tts){ if (tts.setRate) tts.setRate(prefs.rate).catch(noop); }
+    else if (s.playing) startChapter(cur, s.idx);
+  });
+  $("plVoice").addEventListener("change", function(e){
+    var wasPlaying = s.playing, p = s.lines[s.idx] ? s.lines[s.idx].p : -1;
+    prefs.voice = e.target.value; LS.set("narr", prefs);
+    if (wasPlaying || s.paused){ var c = model.chapters[s.chapter]; if (c){ var nl = buildLines(c, engineOf()), at = 0; for (var i = 0; i < nl.length; i++) if (nl[i].p === p){ at = i; break; } if (wasPlaying) startChapter(s.chapter, at); else { stopSound(); s.paused = false; s.engine = engineOf(); s.lines = nl; s.idx = at; renderPlayer(); } } }
+  });
+
+  function onRender(idx){
+    if (!s.open) return;
+    if (s.advancing){
+      if (idx === s.advanceTo){
+        s.advancing = false;
+        var fv = s.fromVisible;
+        setTimeout(function(){ if (s.open && cur === idx) startChapter(idx, fv ? -1 : 0); }, fv ? 350 : 250);
+      }
+      return;
+    }
+    if (idx !== s.chapter){
+      stopSound(); clearHi();
+      s.playing = false; s.paused = false; s.chapter = idx; s.engine = engineOf(); s.lines = buildLines(model.chapters[idx], s.engine); s.idx = 0;
+      renderPlayer();
+    } else {
+      hiEl = null;
+      var keep = s.idx; s.lines = buildLines(model.chapters[idx], s.engine);
+      if (s.playing) highlight(Math.min(keep, s.lines.length - 1));
+    }
+  }
+  function escape(){ if (s.open && s.engine === "sys" && (s.playing || s.paused)){ stopSound(); s.playing = false; s.paused = false; renderPlayer(); } }
+
+  /* start up */
+  if (sysOK){
+    loadSysVoices();
+    try{ speechSynthesis.addEventListener("voiceschanged", loadSysVoices); }catch(e){ speechSynthesis.onvoiceschanged = loadSysVoices; }
+  }
+  var tp;
+  try{ tp = (window.claude && window.claude.use) ? Promise.resolve(window.claude.use("tts")) : Promise.resolve(null); }catch(e){ tp = Promise.resolve(null); }
+  tp.catch(function(){ return null; }).then(function(t){
+    if (!t) return;
+    tts = t; claudeOK = true;
+    try{ if (t.setRate) t.setRate(prefs.rate).catch(noop); }catch(e){}
+    t.onState(onClaudeState);
+    t.onLine(onClaudeLine);
+    fillVoices(); updateButton();
+  });
+
+  return { onRender:onRender, close:close, escape:escape };
+})();
+
+/* ---------- boot ---------- */
+applySettings();
+setSource({ kind:"checking" });
+refresh(false).catch(function(){
+  return idbGet("story").then(function(saved){
+    if (!saved || !saved.md) throw new Error("none");
+    model = buildModel(mdToBlocks(saved.md)); currentStamp = saved.meta && saved.meta.updated;
+    route();
+    setSource({ kind:"error", meta:saved.meta, detail:"Couldn’t reach the published story, so you’re reading the copy saved on this device" + (saved.meta ? " from " + fmtDate(saved.meta.updated) : "") + "." });
+  });
+}).catch(function(){
+  $("home").innerHTML = '<p class="notice">The story didn’t load. Check your connection and reload the page.</p>';
+  setSource({ kind:"error", detail:"The story didn’t load." });
+});
+})();
+</script>
+</body>
+</html>
