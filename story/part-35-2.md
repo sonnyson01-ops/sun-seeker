@@ -104,7 +104,7 @@ He didn't walk out onto the floor this time. He stood at the bench with his hat 
 
 Merrit was quiet a long time.
 
-"*I've been on the bench at the fountain four months*," he said. "*Writing names. There are two hundred and six on the slates now. People who came down the stair with nothing, and what they need.*" He looked at the rider. "*I don't know what I feel. I'm not good at it. The girl with the rope said you don't have to be good at it, you just have to say it.*" He took a breath. "*I'd like him to go home. To the room. I'd like him to be somewhere he can be counted.*"
+"*I've been on the bench at the fountain four months*," he said. "*Writing names. There are three hundred and ninety-one on the slates now. People who came down the stair with nothing, and what they need.*" He looked at the rider. "*I don't know what I feel. I'm not good at it. The girl with the rope said you don't have to be good at it, you just have to say it.*" He took a breath. "*I'd like him to go home. To the room. I'd like him to be somewhere he can be counted.*"
 
 He sat down.
 
