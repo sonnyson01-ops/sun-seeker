@@ -1,6 +1,6 @@
 # SUN-SEEKER — STORY BIBLE
 
-*The working reference for the whole series. **The story currently ends at "End of Part Thirty-Two: High Water,"** on the 18th of the 7th month: M'naya's second twins (M'hara and Marin) born at the full moon, and Kahli's child confirmed, due at the end of the winter. Since Nov 29, 2026 the story, this bible and the Roadmap also live in the GitHub repo **sonnyson01-ops/sun-seeker** (`story/`, one file per part; `notes/`), which serves the e-reader site; the project keeps a copy of every part. The Google Docs (one per book) are kept updated as well. Check this file, and the **Roadmap** (`claude/Sun-Seeker Roadmap.md`), before you write anything new. If a fact isn't here or in the story files, ask before you invent it.*
+*The working reference for the whole series. **The story currently ends at "End of Part Thirty-Three: Close To, in Daylight,"** at sunrise on the 21st of the 8th month, Aldra's fourth birthday, after S'anh's journey to the far tents with Z'hano. M'naya's second twins (M'hara and Marin) were born in Part 32; Kahli's child is due at the end of the winter. Since Nov 29, 2026 the story, this bible and the Roadmap also live in the GitHub repo **sonnyson01-ops/sun-seeker** (`story/`, one file per part; `notes/`), which serves the e-reader site; the project keeps a copy of every part. The Google Docs (one per book) are kept updated as well. Check this file, and the **Roadmap** (`claude/Sun-Seeker Roadmap.md`), before you write anything new. If a fact isn't here or in the story files, ask before you invent it.*
 
 *How this file is laid out (cleaned up Nov 27, 2026): §0–14 are the standing reference (rules, world, timeline, people, places, powers, motifs, synopsis). **§15 is the live list of open threads after Part 31.** §16 records the continuity rulings; where the story text contradicts a ruling, **the ruling wins**. **§17 summarizes everything that changed in Parts 13–31, by subject**; read it alongside §1–13, which mostly describe things as of Part 12. §18 is the cast tracker. Everything moved out is in the **Sun-Seeker Bible Archive**, word for word, kept in Son's Google Drive (not in the project, to save space): https://drive.google.com/file/d/1Srxj_T4pnu7d4gZCKJO2U08pQQ9L8l6S/view. It holds the per-part canon logs for Parts 1–31 (where a reference here says "§17.36" or similar, it means the archive's copy), the finished rewrite punch list and the old open-threads list. Nothing was deleted.*
 
@@ -107,11 +107,11 @@
 | Snow all morning in the high pass 27th of the 9th month; Ul'dah evening of the 5th of the 10th month; Kahli's letter at the gray house 6th; G'jhiro's three wagons; leave Ul'dah 8th with a Lowa caravan; Horizon day 3 (10th); **the turning day 5 (12th): VAEL / EIGHTY / I SAY HURRY**; ride two days and a night; **home at sunset on the 13th of the 10th month** (nine days early); the kiln night with M'naya the 15th; S'yarra's yes the 16th; M'naya tells Kahli at dawn the 17th; R'dai's book; **the big kiln closed the 20th, opened at dawn on the 21st** | 26 | Part 25. **M'naya to try for a third child this winter** (decided with Son); due late next summer, after the Gathering. |
 **Ages at the end of Part 11** (kept for reference): Kahli about 26; Y'sira 26; Sevrine 64; R'halla about 41; M'naya about 23; Aldra about 14 months; twins about 5 months; Pip 9; Wren 13; Bea 5; K'tahl 19; K'mael 23; Ysenne 81; Nhali about 50; the Admiral about 60; Teodora about 55.
 
-**Ages at the current point (end of Part 32, the 18th of the 7th month, about two and three-quarter years after Part 11).** *Worked out from the Part 11 ages and the timeline above; where a part states an age, the part wins.*
+**Ages at the current point (end of Part 33, the 21st of the 8th month, about three years after Part 11).** *Worked out from the Part 11 ages and the timeline above; where a part states an age, the part wins.*
 - **S'anh about 27.**
 - Kahli about 29. Y'sira about 29. M'naya about 26. R'halla about 44. Sevrine about 67.
 - S'yarra: age not stated on the page (hunter of the tribe of S for 26 years before the exile).
-- **Aldra about 3 years 11 months** (turns four on the 21st of the 8th month). **The twins 3** (turned three on the 4th and 5th of the 5th month). **Aren about 1½** (born the 1st of the 1st month; walked on his first birthday; first word "*Back*"). **M'hara and Marin**, M'naya's second twins, born the night of the 14th–15th of the 7th month.
+- **Aldra 4** (turned four at sunrise on the 21st of the 8th month, Part 33). **The twins 3** (turned three on the 4th and 5th of the 5th month). **Aren about 1½** (born the 1st of the 1st month; walked on his first birthday; first word "*Back*"). **M'hara and Marin**, M'naya's second twins, born the night of the 14th–15th of the 7th month.
 - Pip about 12; Wren about 16; Bea about 8; Tata about Pip's age or a little younger; Mira about 12; H'dari about 16–17.
 - S'mira about 19–20; S'renn about 17–18; R'tavo about 27–28.
 - Vael about 114 (112 in Kugane). Kaede about 27. Nhali about 53. Ysenne about 83. T'kesh well past 93. Teodora about 58. The Admiral about 63. Nanalo past 75.
@@ -216,6 +216,7 @@ Each return is tied to need. Keep that pattern: "It only ever opens when someone
 | P9 | **Kaeshi** (added Nov 25, 2026): the three cuts come back a second time out of the same draw, fainter petals "the way an echo comes behind a bell"; "a door swinging back on its hinge" | Fern Spring, four riders with burning poles |
 | P12 | **Midare Setsugekka** (added Nov 25, 2026): on the east wall at dawn the older voice gives the whole word for the first time; it means "scattered." Sevrine: "Then use the whole of it. A cut should know its own name." From here the narration may use the full name. | Dawn practice after the first rain |
 | P31 | **Cover** (paladin): a heavy, plain sideways step that puts him between a bolt and the clerk's back, and a small round plate of white-gold light on his left forearm with an old crest in it (a place with white walls and many bells). Voice: "*Cover… You always stood in front of them. That was always what you were for, at the start.*" Not said aloud. | The Fourth Terrace, the 19th of the 6th month |
+| P33 | **Holding** (warrior strength, unnamed): with the light too thin to help, he finds something under the light and the dark, "plain and red and very old," not a door but "the floor everything else stood on," the color of a forge with the door shut; it comes up from the ground through his knees. Voice: "*Hold… You held the line. You always held the line.*" He holds a wagon-sized slab of rotten cliff on his back over a shaft while three are hauled out, then tips it into the empty shaft, which breaks the black shelf and lets the water up. Leaves him tired, not emptied. Vael: "*a wall.*" | The far tents' shaft, the 6th of the 8th month |
 | P29 | **Tendo Setsugekka**: one step further down than Midare; the word means "the sky's own road"; the bell strikes twice; three petals lit gold from inside, each as wide as a man | V'zhar's forty |
 | P29 | **Doom of the Living** (the last cut): the voice gives it as a name that is a sentence, used "only at the end of things." S'anh refuses its meaning ("Not the living. Never the living. The steel.") and it lets him. One slow silent draw; a thread of white-gold light a hundred yalms long at spear height; nothing happens until Ember clicks home, then about three hundred spears fall apart at once. Nobody cut. **It empties him completely** (one knee; the shield held thin as a bubble), which is why the dark is the only thing left when the clerk takes the girl. | The whole front of the crescent |
 | P19 | **Kardia** (Sage; added Nov 25, 2026): through Aren's birth a warm thread between his heart and Sevrine's; when he breathes slow, hers follows. He doesn't say the word. Sevrine: "You're counting." It's why S'yarra later says "You're gray." | Aren's birth |
@@ -223,7 +224,7 @@ Each return is tied to need. Keep that pattern: "It only ever opens when someone
 | P27 | **The banked light** (Scholar's Excogitation, unnamed; added Nov 25, 2026): on the last night before the Stone, a small light from the white, folded and left under Vael's breastbone, that waits and opens by itself if his breath catches and doesn't come back. "A long word… thought of beforehand." He didn't tell Sevrine. **Pay off in Part 30** (it opened once while he was away). | Last night with Vael |
 | P29 | **Shadow held on purpose**: after R'halla's "S'anh. Just S'anh." he takes the dark from his worn old self and uses it as a Long Blink at the full moon; it touches nothing | J'aval stabbed |
 
-No new powers returned in Part 11's second half. The samurai ladder (Kaeshi → Midare → Tendo → Doom of the Living) was seeded back into Parts 9, 12 and 29 on Nov 25, 2026, at Son's request, "whichever has the biggest effect from a reader perspective." Never call it a "limit break" on the page. Other arts seeded the same day (Son: "whatever works and doesn't cheapen the story or make it too obvious or forced"): Kardia (P19), a fencer's step (P22), the banked light (P27). **Still unused, kept for later and only when needed:** warrior strength (holding something up), gunbreaker, machinist (engineering sense), astrologian, dancer, summoner, reaper, viper, pictomancer, healer's Rescue (pulling someone through the air). Keep returns subtle: no class names, few spoken words, one per scene at most.
+No new powers returned in Part 11's second half. The samurai ladder (Kaeshi → Midare → Tendo → Doom of the Living) was seeded back into Parts 9, 12 and 29 on Nov 25, 2026, at Son's request, "whichever has the biggest effect from a reader perspective." Never call it a "limit break" on the page. Other arts seeded the same day (Son: "whatever works and doesn't cheapen the story or make it too obvious or forced"): Kardia (P19), a fencer's step (P22), the banked light (P27). **Still unused, kept for later and only when needed:** gunbreaker, machinist (engineering sense), astrologian, dancer, summoner, reaper, viper, pictomancer, healer's Rescue (pulling someone through the air). Keep returns subtle: no class names, few spoken words, one per scene at most.
 
 **Rules of his power so far:**
 - Floods empty him; the deeper white-gold doesn't.
@@ -1205,6 +1206,8 @@ Six small houses around a courtyard with a shared brick-and-iron hearth (forged 
 - **Balance after Part 30:** M'naya 6 (pregnant with twins; tender scenes, no fade needed till after the birth), Y'sira 6, Kahli 5 (+ group), Sevrine 5, R'halla 4 (+ the quiet moment at the Stone and asleep on his shoulder). Next due: **R'halla** (Part 31 or 32, after the thirtieth of the 6th month line on the gate post).
 28. **Black water** (R'halla, Part 32, night of the 10th of the 7th month): "*Tonight. I decide*"; she lifts the iron grate over **the siege tank under the market** and asks S'anh to teach her to float "*in the dark, where nobody can see me be bad at a thing*" (R'dashi; she won't stand on a quay when M'lissa goes to sea). Counting the fourteen ways in to get down the rungs; "*Is that a metaphor, Tia*" "No… It's what lungs are for"; she floats alone for ten and **laughs out loud**; "*S'anh. Just S'anh*"; "*Put the lamp out.*" "It's on the grate." "*Then leave it.*" Cut to the full lamp burning down on the open grate with nobody watching, Hrazzik across the arch, **Ashar on the north wall told to bang on the grate if the potter starts**, the ripples slowing to the iron walls until the lamp gutters and the water lies flat till the gray. At dawn tea her hair is wet and smells of iron ("*I floated.*" "*In what.*" "*Don't ask.*"; Y'sira admires "the view… of the motor pool").
 - **Balance after Part 32:** M'naya 6 (+ the birth), Y'sira 6, Kahli 5 (+ group; pregnant now, tender scenes only), Sevrine 5, R'halla 5. **Next due: Sevrine** (a tender private moment or fade; last was Part 30), then Y'sira.
+29. **The eighth star** (Sevrine, Part 33, night of the 22nd of the 7th month, the last before he goes south): "*Up… The roof. Mine*"; her first time on her forge roof (roofs are Kahli's: "*the Keeper has the sky. I have the fire*"); she names the Skatay stars the old women teach every child on the roofs in winter (the one who stays; the ember, the smiths' star; the two sisters who quarrel; the hunter's bow; the well, a dark place named anyway; the child; the door), loses the eighth, puts two fingers on his cheek ("*It'll come. It always comes when I stop hammering*" "Then stop" "*I have*"). Cut to the sky turning all night over the roof with the eighth star unnamed, the banked forge breathing, Aren saying his one word in his sleep; Kaede at the gray sees a second pair of boots at the foot of the stair ("*Fair*") and opens the fire without striking; Sevrine comes down and gives Kaede the eighth star's name: *the one who comes back*.
+- **Balance after Part 33:** M'naya 6 (+ the birth; two newborns), Y'sira 6, Kahli 5 (+ group; pregnant, tender scenes only), Sevrine 6, R'halla 5. **Next due: Y'sira**, then R'halla.
 
 **Balance check (Nov 25, 2026):** fades per partner now: M'naya 6, Kahli 4 (+ group), Y'sira 5, R'halla 4, Sevrine 4. Keep rotating: no partner should go more than about four parts without an intimate scene (fade or a clearly tender private moment). Next due: the homecoming after the Sun-Stone (Y'sira, Sevrine), Kahli (tea at the well; her child comes last), R'halla (a quiet moment at the stone, not a fade).
 
@@ -1286,16 +1289,16 @@ All the listed techniques have now been used once. Vary combinations from here, 
 - Haldermont's hearing (Part 20); the restitution terms (Part 16); Ysolde's 180 saplings (Part 24); Aurelie Morcant's offer (Part 22, her death; her spring to the Steps); the Steps girl with the red cloth (Tata, Part 15); Fern Spring's name and the Seedseer's seeds (Part 16); Kahli's trip to the six ships and the *Elder Crown*'s seed (Parts 15–17); Nhali coming to the desert (Part 20); the third town (the Old Well, Part 27).
 - **S'kael** (ruling 23). Do not bring him back.
 
-### 15.2 Next (Part 33 and soon after)
-*Updated Nov 29, 2026, after Part 32. Done in Part 32: M'naya's twins born; Kahli confirmed; R'halla's fade (#28); the seven boys placed; G'drahn's answer sent; S'renn came up.*
-1. **Kahli's pregnancy**: due at the end of the winter; Nhali is coming down in the winter ("*I'd like to be a habit*"); the Elders may name the child in the desert; born at dawn is still an option. The first child born after the casting-out ended, and the last child of the series. R'dai has a book open.
-2. **Z'hano** goes south at the next new moon (about the 29th of the 7th) with Wren's water to the well at the edge of the salt and home with the elder boy, with three heads of barley for his sister; he means to come back and see his sheaf over the gate.
-3. **S'anh refilling** ("*Less… Some. Still some*"; Vael: "*Warmer*"); a banked light for Vael when he's full enough.
-4. **G'drahn's answer** (TELL HIM I'M GLAD — G.) going north to G'jhiro for the water-carrier.
-5. **Marriage** brought back to the council (S'mira asked; "*Then somebody should*").
-6. **Aldra turns four** on the 21st of the 8th month.
-7. **Ysenne and the names**: the tower message goes up the coast; M'naya's spring-tide visits resume next year.
-8. The other six far-tents boys (V'reth, J'eron, Y'dan, B'ellan, N'oro, L'esh) in Sunwell; the 29 home with J'aval; the 11 at Fern Spring; R'oden's "*go home, and then come back*".
+### 15.2 Next (Part 34 and soon after)
+*Updated Nov 29, 2026, after Part 33. Done in Part 33: Z'hano home to the far tents and back; the far tents shown; sweet water found under the black shelf; R'oden back to Fern Spring; Aldra turned four; fade #29 (Sevrine).*
+1. **The far tents' windpump**: the elder boy and **V'ossan** (tribe of V, burned forearm; he said the stone was wrong, then went down the shaft) are in Sunwell to learn it from R'tavo; then built over the far tents' shaft (line it with stone, roof it). V'zhar: "*I'll hate you less in a year, if the wind turns it.*" The elder boy goes south to the well at each new moon and comes back.
+2. **Z'hano** goes home again "at the rains" and back (R'halla: "*Then you'll need more post*"); Z'mi and the barley; Z'orren stands at the pole now, not sitting. H'zarro's girl will make the far tents a kite.
+3. **Vael and S'anh's "Nearly"**: Aldra measured S'anh on her birthday ("*Nearly*") and looked at Vael. A banked light for Vael is close.
+4. **Kahli's pregnancy** (due end of winter; Nhali coming down in the winter; R'dai's book: T'kesh says girl, at dawn).
+5. **Marriage** back to the council (S'mira, R'tavo).
+6. **G'drahn's answer** going north to G'jhiro for the water-carrier.
+7. **The tribe-of-H woman**: "*Tell him I'm still thinking… Tell him it's taking less time.*"
+8. The autumn court is next on the big arc (§15.3).
 
 ### 15.3 The autumn court (Ul'dah, or possibly Vesper Bay)
 6. **The Syndicate, the Admiral and the Moon Council sit together** to judge the former Tolorito (name and East Aldenard struck at Nanalo's request; held in a room with a window under the dome) and the rider **Corran** (word sent to his daughter in Vesper Bay). Ruling 24: S'anh gives facts and feelings only. The Admiral: "*Don't hang him before I get there. I want to look at him.*" Mother Tsa will come or be sent.
@@ -1366,7 +1369,7 @@ These rulings are canon. Where the story text still says otherwise, follow the r
 
 ---
 
-## 17. SINCE PART THIRTEEN: WHAT CHANGED, BY SUBJECT (Parts 13–32)
+## 17. SINCE PART THIRTEEN: WHAT CHANGED, BY SUBJECT (Parts 13–33)
 
 *Folded in Nov 27, 2026, from the per-part canon logs (old §17.14–17.41, now in the archive word for word). This is the summary to read before writing; the part files and the archive hold every line and date. Where this summary and a part disagree, the part wins.*
 
@@ -1374,7 +1377,7 @@ These rulings are canon. Where the story text still says otherwise, follow the r
 - **Book Four: The Third Petal** (Parts 13–15, the Kugane arc). **Book Five: The Fourth Knife** (Parts 16–19, ends with Aren's birth). **Book Six: The Edge of the Salt** (Parts 20–27: Nhali, the Steps, the well, Morcant, Nanalo). **Book Seven: Let Every Child Find the Sun** (Parts 28 on: the well, the Gathering, the reckoning). Each book has its own Google Doc.
 - Parts from 26 on run about 25–35k words. Parts 19–25 were lengthened with scenes inside existing chapters (no renumbering).
 
-### 17.2 Key dates (Parts 13–32)
+### 17.2 Key dates (Parts 13–33)
 - **Part 13:** leave Sunwell in the 12th month; the *Gray Widow* from Vesper Bay on the 20th; the *Shiokaze* from Limsa on the 10th of the 1st month; Kugane at dusk on day 43.
 - **Parts 14–15:** winter in Kugane (first snow on night 2); west on the 1st of the 4th month; Limsa day 40; the spring tide at Rhaal Point (the twins turn one there); home about mid-6th month. **The twins walked** on the second morning home.
 - **Part 16:** Sevrine's pregnancy confirmed; north party leaves on the 1st of the 9th month.
@@ -1389,6 +1392,7 @@ These rulings are canon. Where the story text still says otherwise, follow the r
 - **Parts 28–29:** the forty-eight come over the dune at the new moon (about the 1st of the 5th month); **the twins turn three** with S'anh away; **the Gathering at the full moon, the 15th of the 5th month; all seventeen swear at dawn on the 16th.**
 - **Part 30:** Fern Spring the 21st–22nd (Kahli: "*It's now*"); Sunwell the 25th; the third cake at dawn on the 26th.
 - **Part 31:** north from the 2nd of the 6th month; the bolt on the 19th; **the reckoning on the 20th**; home at dawn on the 30th (condition six kept).
+- **Part 33:** leave Sunwell the 23rd of the 7th month; Old Well the 24th; Fern Spring the 26th; the Flats the 28th; **the well at the new moon, the 29th**; through the red the 30th–3rd; **the far tents the 3rd–7th of the 8th month** (the reunion the 3rd; the seep the 4th; digging the 5th–6th; the slab and the water the 6th); north from the 7th; Fern Spring the 14th; Old Well the 17th; **home at dusk on the 19th**; **Aldra turns four at sunrise on the 21st**. Details in §17.12.
 - **Part 32:** barley cut the 2nd–6th of the 7th month, threshed the 7th–15th; G'drahn the 9th–10th; R'halla's night the 10th; **M'hara and Marin born the night of the full moon, the 14th–15th**; S'renn up the 17th; **Kahli's "It's so" at the gray on the 18th**. Full dates in §17.11.
 
 ### 17.3 S'anh
@@ -1513,6 +1517,54 @@ These rulings are canon. Where the story text still says otherwise, follow the r
 - **S'anh:** a moment of waking in the wrong room ("a crowded, loud one"). Calls the dark "a dog that bites. But mine." Makes a nightly round of all four walls now. **Still not full**: some, less, still some.
 - Brief: Kaede ("*Fair*"), T'kesh, Hrazzik, Ashar (banged the grate with his knife-hilt in front of the whole market), K'sen (nearly 20), K'varro at the market, D'vena, Bea (polished the cups), Pip and Tata (sent the towers), Mimidi (drove them home).
 
+
+### 17.12 Part 33: Close To, in Daylight (Nov 29, 2026)
+- **First half: The New Moon** (Ch1–4). **Second half: The Far Tents** (Ch5–9, Epilogue: Four). About 30k words. Decided with Son: S'anh goes all the way to the far tents ("the biggest payoff"); the party is Wren, G'tal, H'dari, plus Z'hano and V'reth; the far tents designed by Claude and approved; home in time for Aldra's birthday.
+
+#### Sunwell before leaving (19th–23rd of the 7th month)
+- On the watchpost S'anh says he wants to go; R'halla: "*Why*"; **Kahli: "*Go… Go and see it. And come back and tell me what it looks like. So I can tell her. Or him… on your feet. Before the girl's cake.*"**
+- **S'yarra releases condition six** ("*Six was till they came. They came*"; she'd told M'naya so in the winter) and adds **eight: "*You come back with the same number you take. Not one fewer… More is allowed. Fewer isn't.*"** She sends Wren ("*She's better than me now. With her hands. Don't tell her*"), H'dari and G'tal.
+- R'tavo to V'reth: "*take the bellows boy and bring him back, or I'll come and get him with the windmill*" ("*It means yes*").
+- **R'dai's books:** home by the 19th (G'nessa, an antelope; she **won**), the 20th (T'kesh, the honey), dawn of the 21st (Y'sira, "because he likes an audience"); late: nobody ("*I checked. — Lookout*"). **Kahli's book**: T'kesh first, "*Girl. Dawn.*" (an antelope from Wren's pile).
+- **Vael:** "*Warmer. Than the eighteenth*"; still "*not yet*" for a banked light ("*if something happens there you'll want every coal you've got… I've been dead once already this summer. It was very dull*"). The custom: nobody stands behind a walking man, so he can't turn round.
+- **Aldra:** "*More… Not enough. More*," then looks at Vael. With Y'sira's hands over hers on the pipe she made **a small clear lopsided cup** with a line and three dots pressed in the bottom, "**a door from the inside**," for Z'hano's mother. Bea: "*It's not pretty.*" S'anh: "It's right."
+- **Fade #29, the eighth star** (Sevrine; see §13.6).
+- **The gate, the 23rd:** S'yarra counts six. **R'halla gives Z'hano her knife to cut his own line on the gate post, for going out** ("*I'm done cutting lines for people who go*"); "*Go, Tia… I'm not counting. The boy is.*" Kahli lifts the blue cup from the watchpost (she never had before); M'naya holds Marin up; Vael lifts his hand.
+
+#### The road south
+- **Old Well (24th):** D'vena, "*Birds first*"; new roofs and the tribe-of-M girls' kiln; an old tribe-of-K woman blesses Wren's head. **The tribe-of-H woman and H'dari**: "*You're his*… *I'm still thinking*"; H'vehl calls H'dari "**Salt boy**" ("*He's Salt. I'm the son*").
+- **Fern Spring (26th):** S'renn goes home (Vosk kept his fire); the **eleven far-tents boys** give Z'hano a name and a thing each for their families (slates, a fern leaf, a clay cup, the Seedseer's seeds, a bowline), Wren writes it all down; Z'hano promises to come back through and tell them.
+- **The Flats (28th):** H'dari flies the lamp-kite with his sister; H'zarro: "*Salt boy*"; "*Your sister wants to know if they've got kites… Nobody's ever asked them anything.*"
+- **The well at the new moon (29th):** Wren gives Z'hano water in her cup 52 (Z'hano's own is **38**; Wren threw it and hit him in the face). **The elder boy** comes over the dune with his lamp and plants it beside Wren's (two lamps, north and south). He tells Z'hano: **his mother Z'eyla** sits at the women's fire every evening and leaves when they talk of the boys; **his father sits at the pole at the edge of the tents every new moon**; Z'mi asks where the north is and the women point. **The seep is going down**; some in the tents say the stone was wrong; V'zhar's sister says they're wrong.
+
+#### The far tents (canon from Part 33)
+- **Four or five days south of the edge of the salt** through the red dunes. **A wide basin of black gravel**, a malm and more across, with **several hundred low black goat-hair tents** pitched in tribe clusters (five or six tribes, including V, J, Z, N, L, B and Y), uncounted goats, and **one bitter seep** in a crack at the foot of a low broken **red cliff**, into a pool the size of a room, with a dozen date palms, half dead. The seep goes down every summer and comes back less each winter ("*her grandmother said it was a lake*"); **that is what the old law was for** (V'zhar's sister: "*We said it was the stone so we wouldn't have to say it was the water*"). The women fill one skin each at the gray in an old exact order, singing **the water song**. Nobody from outside had ever come in; traders and Nunh stop at the edge; the tents wait at the edge to meet anyone ("*the only way they know to stand*").
+- **The pole**: a lone tent pole with a cairn of black stones on a low ridge at the north edge, where the boys were walked to and pointed north.
+- **The women's fire**: a ring of a dozen small fires in the middle of the basin; the men's fire is by the eldest's tents.
+- **Under the basin**: a black rock shelf about a yalm thick, and under it **an old buried river (the old wash) full of sweet water**, east and west under the whole basin; closest at the foot of the cliff, about **twelve yalms** down, under rotten cliff rock cracked into wagon-sized slabs.
+- **The new shaft**: twenty paces east of the seep; Z'orren dug first; on the 6th at eleven and a half yalms the slab came down, S'anh held it (§3.3, P33), three were hauled up on Wren's bowlines (Z'orren last, by Z'hano); S'anh tipped the slab into the empty shaft and it broke the shelf; **the water came up, four yalms deep by dusk**, sweet ("*tastes like her grandmother's stories*"). To be lined with stone and roofed; a windpump to lift it.
+
+#### People of the far tents (new)
+- **Z'eyla** (tribe of Z): Z'hano's mother, a goat-herder; ran out of the line onto the red slope in her bare feet with her staff. Has **four daughters** and a son (Z'hano had said three sisters; there are four). Took Aldra's cup: "*Then it's a small door. We'll fit.*"
+- **Z'mi**, four, the youngest: touched the barley ("*What is it*" "*Barley. It's bread. Before it's bread*"); "*Both*"; sleeps with the three heads in her fist.
+- **Z'orren** (tribe of Z): Z'hano's father, a hunter, gray at the temples; walked his son out at the new moon in the spring, swore at the stone, hasn't hunted since; **sat at the pole every new moon**. At the reunion he put his hand down flat on the gravel and his son sat beside him; neither spoke. Dug first; wrenched his knee (Wren bound it). His words: "*Sorry is nothing. It's a thing you carry so you don't have to put it down… The stone stopped it… And today you pulled me up out of the ground*"; "*Then go and cut it… And then come back at the rains.*" On the 7th he walked his son past the pole a hundred paces north, put his hand on his chest, and **didn't point**; he stands at the pole now.
+- **V'reth's mother** (tribe of V): a small weaver; can't read; V'reth laid out V'RETH in pale stones on the black gravel at her tent door ("*That's you*… *Only on the inside*"; "*It's the smoke*").
+- **V'zhar's elder sister** (the old woman with the black staff; still unnamed): "*Close to… a young man with a tired face. That's better. I can talk to that*"; asked S'anh to look and "*don't make it bigger*"; decided to dig ("*On mine. I'm older than you. I'll decide*"); started the water song when the water came up.
+- **V'zhar**: sat on the gravel in front of S'anh where the tents could see; "*You held a cliff*" "A piece of one"; "*I still hate you… I'll hate you less in a year, if the wind turns it*"; sends two north.
+- **V'ossan** (tribe of V): young, an old burn up one forearm; said at V'zhar's fire every night that the stone was wrong; went down the shaft with Z'orren; "*I said the seep was wrong. The stone was only where I put it*"; **in Sunwell to learn the windpump**, with a skin of the new water to show the smith.
+- **The elder boy** (J'aval's sister's son): **in Sunwell** to learn the windpump; still goes to the well at each new moon.
+- **J'aval's wife** spoke to Wren at the women's fire, the first person but J'aval in years: "*You threw the cups… he's in my tent… I don't know how it goes*" "*You just did.*" A girl of the far tents (V'zhar's sister's helper) handed Wren bandages and watched her hands.
+- **R'oden** (the eleventh, scar on his chin), twelve: asked at the men's fire "*Can I come back now?*"; his father put a hand on his chest: "*Go, then. And come back at the rains. Or I'll come and get you*" (the men's fire laughed). **Stayed at Fern Spring** with the eleven (twelve now).
+- **J'aval's twenty-nine scratches** on each of Wren's caches (one per boy he brought home); Wren scratched **WREN** under them. A child's red-clay handprint and a bare footprint going south at the third cache (a boy who changed his mind).
+- **H'dari** learned the water song as a boy from the roof at the Flats, sung by a far-tents trader whom H'zarro let water her goats; the far-tents women taught him the words.
+
+#### Home (19th–21st of the 8th month)
+- S'yarra counts **eight** ("*That's my number. Eight. I said six and I've got eight*"); Wren had sent a tower from the Flats: HE HELD UP A PIECE OF A CLIFF / THEN SAT UNDER A TREE / NOT GRAY / ASK HIM.
+- **Z'hano cuts his line for coming back** under his line for going out (R'halla: "*Then you'll need more post*"). The gate post now has four lines.
+- S'anh tells Kahli what it looks like; she'll tell the child "*a black place with a lot of goats, where a man sat at the edge and put his hand down for his son. And now there's a small door.*"
+- He tells S'yarra all of it first, then Vael ("*a wall… yes*").
+- **Aldra turns four at sunrise on the 21st** in the glassworks: Bea's four candle-cups (clear, violet, pale gold, and Aldra's own lopsided one) with stubs of Nhali's oak beeswax candles; she blew them out herself; hand on S'anh's chest: "***Nearly***"; then looked a long time at Vael, and "*Nearly*" again.
+
 ---
 
 ## 18. CAST TRACKER (Sunwell, the road and the Sagolii)
@@ -1595,5 +1647,8 @@ These rulings are canon. Where the story text still says otherwise, follow the r
 | **The seven far-tents boys** | V'reth (forge, his door), J'eron (glassworks), Y'dan (kilns), B'ellan (drill), N'oro (knots; floated), L'esh (fields, T'kesh), Z'hano (the south wall; cut the last sheaf) | Part 30 / Part 32 | Z'hano south at the new moon and back |
 | **M'hara and Marin** | M'naya's second twins (§5.7) | Part 32 | — |
 | **Gaz'raah** | Back at the market; his brood-mother's bells; hummed through the birth | Part 32 | The stew recipe, still owed |
-| **Kaede, Mimidi, Mira, Ash, Tata, H'dari, Vael** | See §18.2 | — / Part 32 | — |
+| **The far tents (Part 33)** | Z'eyla, Z'mi, Z'orren (Z'hano's family); V'reth's mother; V'zhar's sister; V'zhar; J'aval's wife; R'oden's father (§17.12) | Part 33 | The windpump; Z'hano at the rains |
+| **The elder boy and V'ossan** | In Sunwell learning the windpump from R'tavo | Part 33 | Back south to build it |
+| **R'oden** | Back at Fern Spring (twelve far-tents boys there now) | Part 33 | Home at the rains |
+| **Kaede, Mimidi, Mira, Ash, Tata, H'dari, Vael** | See §18.2 | — / Part 33 | — |
 
