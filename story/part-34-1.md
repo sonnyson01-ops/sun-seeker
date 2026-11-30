@@ -257,7 +257,7 @@ They voted. Nine to none.
 
 Wren didn't look up from her hands.
 
-"*She's going because the Admiral owes her a coat*," said S'yarra, to the table, when K'sen had written it down. "*And because she was at the stone with the knife. And because the man with the slate wrote her a letter.*" Her pale gold eyes went to the girl in the children's seat. "*And because I'm not sending my son into that city again without somebody beside him who'll know what to do if something happens. I'm too old for the road. So she's going instead.*"
+"*She's going because the Admiral owes her a coat*," said S'yarra, to the table, when K'sen had written it down. "*And because it was her list the forty-eight came over the dune to. And because the man with the slate wrote her a letter.*" Her pale gold eyes went to the girl in the children's seat. "*And because I'm not sending my son into that city again without somebody beside him who'll know what to do if something happens. I'm too old for the road. So she's going instead.*"
 
 "*Grandmother*—" said Wren.
 
