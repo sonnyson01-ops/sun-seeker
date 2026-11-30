@@ -219,7 +219,7 @@ Z'eyla looked at him a moment longer. Then something happened in her thin hard f
 
 Z'mi was four.
 
-She came out of the line at the edge of the tents behind her mother, slowly, holding the hand of an older sister, a girl of nine or ten; with two more sisters behind her, the middle ones, staring. She was very small. She had her mother's thin face and her brother's wide quiet eyes and a goat-hair tunic too big for her, and she stopped at the edge of the black gravel and looked up at the tall boy on the red slope and didn't come any further.
+She came out of the line at the edge of the tents behind her mother, slowly, holding the hand of an older sister, a girl of nine or ten; with the third sister behind them, the middle one, staring. She was very small. She had her mother's thin face and her brother's wide quiet eyes and a goat-hair tunic too big for her, and she stopped at the edge of the black gravel and looked up at the tall boy on the red slope and didn't come any further.
 
 Z'hano got down on his knees.
 
@@ -517,7 +517,7 @@ She stood at the edge of the women's fire with her sleeping daughter in one arm 
 
 S'anh didn't say anything.
 
-"*I've got four daughters and a son*," she said, "*and a man. That's more than three.*" She looked at the cup. "*She didn't know.*"
+"*I've got three daughters and a son*," she said, "*and a man. That's more than three.*" She looked at the cup. "*She didn't know.*"
 
 "No," said S'anh. "She's nearly four. She counts to three."
 
@@ -1023,7 +1023,7 @@ Then, very slowly, the way Z'orren had put his hand down on the black gravel at 
 
 Z'orren spoke at the fire of the tribe of Z, late, with his knee bound and his son beside him.
 
-S'anh was there because Z'eyla had come and fetched him from under the palm, where he'd gone back to sit after the men's fire because his legs were still tired; she'd come and stood over him with Aldra's cup in her hand, the small clear lopsided one with the line and three dots, and said *come*, and he'd come. He sat at the edge of the fire of the tribe of Z on the black gravel, with Z'eyla and her four daughters and her son, and her man with his bound knee out in front of him; and he didn't say anything, because it wasn't his.
+S'anh was there because Z'eyla had come and fetched him from under the palm, where he'd gone back to sit after the men's fire because his legs were still tired; she'd come and stood over him with Aldra's cup in her hand, the small clear lopsided one with the line and three dots, and said *come*, and he'd come. He sat at the edge of the fire of the tribe of Z on the black gravel, with Z'eyla and her three daughters and her son, and her man with his bound knee out in front of him; and he didn't say anything, because it wasn't his.
 
 Z'mi was asleep with the barley.
 
@@ -1107,7 +1107,7 @@ Then he took it away, and turned, and went back down the slope to the pole on hi
 
 Z'hano came back down to the birds.
 
-He didn't say anything. He got up on his bird, with his wrapped hands, and took the reins from V'reth; and looked back once, at his father standing at the pole, and at his mother and his four sisters at the edge of the tents behind, and Z'mi holding up three heads of barley in her fist as high as her arm would go.
+He didn't say anything. He got up on his bird, with his wrapped hands, and took the reins from V'reth; and looked back once, at his father standing at the pole, and at his mother and his three sisters at the edge of the tents behind, and Z'mi holding up three heads of barley in her fist as high as her arm would go.
 
 Then he turned north, toward the red slope, and up it.
 
