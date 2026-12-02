@@ -445,13 +445,15 @@ Their arrangement is polyamorous and consensual, and every one of them chose it.
 ### 4.5 SEVRINE HALDE, Veena Viera swordsmith (fifth)
 - **Look:**
   - Very tall, a full head taller than S'anh not counting ears.
-  - Lean, wiry anvil muscle; a smith's broad shoulders.
+  - Long and lean, with a smith's quiet strength rather than bulk; she moves with a tall, unhurried grace. Her face is fine-boned and feminine, never hard or mannish (Son's ruling, Dec 2026: keep her womanly, matching her portrait).
+  - **Long black hair**, usually gathered in a low tail over one shoulder.
   - Long white hands, scarred, with a constellation of spark and slag scars on her forearms and collarbones.
-  - Short black fur fading gray at the tips, **black hair**, skin pale as snow with blue veins at the temples and wrists, **red eyes** (ruling 13).
+  - Short black fur fading gray at the tips, skin pale as snow with blue veins at the temples and wrists, **red eyes** (ruling 13).
   - Ties her hair with a strip of **red silk cord**.
   - Voice low, cool and clipped; she learned Eorzean late.
   - Her long ears betray her: they swivel toward S'anh, and she presses them flat. After Part 4 she lets them stay pointed at him.
   - Scars: one on the left collarbone (first year in Kugane, dropped tongs); a small round burn inside her right wrist (steam from Ember's quench).
+  - **Portrait:** `art/characters/sevrine.jpg` (Dec 2026): gray work shirt, leather apron, red cord in her hair.
 - **Age:** 63 in Part 4, **64** now. A Veena can live about 300 more years: "three hundred years alone with a hammer, remembering a courtyard full of people I loved."
 - **Backstory:**
   - From the **Skatay Range** (high, cold, dark pine forests, far east). Her mother tongue sounds like "snow falling in a high cold forest."
