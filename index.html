@@ -571,6 +571,7 @@ function renderHome(){
     html += '<button class="card primary" data-ch="0"><span class="k">Start reading</span><span class="ttl">' + esc(first.title) + '</span><span class="sub">' + esc(first.sec.title) + '</span></button>';
   }
   html += '<button class="card" data-ch="' + newest.index + '"><span class="k">Newest chapter</span><span class="ttl">' + esc(newest.title) + '</span><span class="sub">' + esc(partLabel(newest.sec) + (newest.sec.half ? ' · ' + newest.sec.half : '') + ' · ' + newest.mins + ' min') + '</span></button>';
+  html += '<a class="card" href="companion.html" style="text-decoration:none; color:inherit"><span class="k">Companion</span><span class="ttl">The Six Doors &amp; maps</span><span class="sub">Portraits of the five partners, Sunwell and the Sagolii</span></a>';
   html += '</section>';
   html += sourceNoticeHTML();
   html += '<section><div class="sect-h"><h2>Parts</h2><span>Tap a part to see its chapters</span></div>' + partsHTML(cont ? cont.sec.part.key : null) + '</section>';

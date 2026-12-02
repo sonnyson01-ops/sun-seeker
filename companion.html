@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun-Seeker · Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script>
+try{var s=JSON.parse(localStorage.getItem("ss:settings")||"{}");if(s.theme&&s.theme!=="auto")document.documentElement.setAttribute("data-reader",s.theme);}catch(e){}
+</script>
+<style>
+:root{
+  --bg:#faf8f4; --surface:#ffffff; --ink:#26221c; --muted:#6f685d; --line:#e5dfd4; --accent:#1d6b66; --gold:#c08a1e;
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif; --ui:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif; --read:"Literata",Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-reader]){--bg:#1b1c23; --surface:#23242d; --ink:#e7e2d7; --muted:#9d978b; --line:#34353f; --accent:#6fc4ba; --gold:#e1ae48; color-scheme:dark}
+}
+:root[data-reader="paper"]{--bg:#faf8f4; --surface:#ffffff; --ink:#26221c; --muted:#6f685d; --line:#e5dfd4; --accent:#1d6b66; --gold:#c08a1e; color-scheme:light}
+:root[data-reader="sand"]{--bg:#efe4cd; --surface:#f6eddb; --ink:#3a2e21; --muted:#7a6a54; --line:#dbc9a8; --accent:#7d4a14; --gold:#a8701b; color-scheme:light}
+:root[data-reader="dusk"]{--bg:#1b1c23; --surface:#23242d; --ink:#e7e2d7; --muted:#9d978b; --line:#34353f; --accent:#6fc4ba; --gold:#e1ae48; color-scheme:dark}
+:root[data-reader="night"]{--bg:#000000; --surface:#0e0e11; --ink:#b8b2a7; --muted:#76726a; --line:#1f1f24; --accent:#5aa79e; --gold:#c4923a; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:var(--ui); -webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.bar{position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:10px; padding:10px max(14px, env(safe-area-inset-left)); background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.bar a{display:inline-flex; align-items:center; gap:6px; text-decoration:none; color:var(--ink); font-size:15px; padding:8px 10px; border-radius:8px}
+.bar a:hover{background:var(--surface)}
+.bar nav{margin-left:auto; display:flex; gap:2px}
+.bar nav a{color:var(--muted); font-size:14px}
+.wrap{max-width:880px; margin:0 auto; padding:34px 20px 80px; display:grid; gap:44px}
+h1{margin:0; font-family:var(--display); font-weight:600; font-size:clamp(40px,7vw,56px); line-height:1}
+.lede{margin:8px 0 0; color:var(--muted); font-size:17px; line-height:1.5}
+.sect-h{display:flex; align-items:baseline; justify-content:space-between; gap:12px; border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:16px}
+.sect-h h2{margin:0; font-family:var(--display); font-size:30px; font-weight:600}
+.sect-h span{font-size:14px; color:var(--muted)}
+.people{display:grid; gap:18px}
+.person{display:grid; grid-template-columns:minmax(0,240px) 1fr; background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.person img{width:100%; height:100%; aspect-ratio:3/4; object-fit:cover; display:block}
+.person .txt{padding:18px 22px; border-top:4px solid var(--cup)}
+.person h3{margin:0; font-family:var(--display); font-size:28px; font-weight:600; line-height:1.1}
+.role{margin:2px 0 10px; color:var(--muted); font-size:14px; letter-spacing:.02em}
+.person p{margin:0 0 12px; font-family:var(--read); font-size:16px; line-height:1.65}
+.cup{display:flex; align-items:center; gap:8px; color:var(--muted); font-size:13px}
+.cup i{width:13px; height:17px; border-radius:2px 2px 6px 6px; background:var(--cup); border:1px solid color-mix(in srgb, var(--ink) 30%, transparent); display:inline-block}
+.maps{display:grid; gap:22px}
+.map{margin:0; background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.map a{display:block}
+.map img{width:100%; height:auto; display:block}
+.map figcaption{padding:12px 18px; font-size:14px; color:var(--muted); line-height:1.5}
+.map figcaption b{color:var(--ink); font-family:var(--display); font-size:20px; font-weight:600; display:block}
+@media (max-width:600px){.person{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="index.html#library">&larr; Sun-Seeker</a>
+  <nav><a href="#doors">The Six Doors</a><a href="#maps">Maps</a></nav>
+</header>
+<div class="wrap">
+<section>
+  <h1>Companion</h1>
+  <p class="lede">The women of the ring of six houses, and maps of Sunwell and the Sagolii.</p>
+</section>
+
+<section id="doors">
+  <div class="sect-h"><h2>The Six Doors</h2><span>In the order the doors opened</span></div>
+  <div class="people">
+    <article class="person" style="--cup:#a9c6de">
+      <img src="art/characters/kahli.jpg" alt="Kahli Zhenn: silver-white braid, walnut skin, white clay face paint, charcoal ears tipped silver" loading="lazy">
+      <div class="txt"><h3>Kahli Zhenn</h3><div class="role">Keeper of the Moon · the first door</div>
+      <p>A huntress of the Zhenn clan of the Twelveswood, born in the house in the Old Oak. She reached the fortress first, chased by poachers, with a crossbow bolt above her hip. She keeps the northwest watchpost, and dawn is hers, every dawn.</p>
+      <div class="cup"><i></i>Pale moonstone-blue cup</div></div>
+    </article>
+    <article class="person" style="--cup:#e0a94a">
+      <img src="art/characters/mnaya.jpg" alt="M'naya Rhaal: dark wavy braid with clay beads, freckles, fawn ears, clay-stained hands" loading="lazy">
+      <div class="txt"><h3>M'naya Rhaal</h3><div class="role">Potter and lamp-keeper · the second door</div>
+      <p>Raised among the potters of the tribe of M on the desert's southern coast. Every brick in Sunwell came out of her kilns. She is co-keeper of the Rhaal light, and she still wears her mother's clay beads.</p>
+      <div class="cup"><i></i>Warm honey-amber cup</div></div>
+    </article>
+    <article class="person" style="--cup:#c0552e">
+      <img src="art/characters/rhalla.jpg" alt="R'halla Vohl: cropped copper-red hair, notched ears, scar from her left temple to her mouth, leather armor" loading="lazy">
+      <div class="txt"><h3>R'halla Vohl</h3><div class="role">War-leader, "the wall" · the third door</div>
+      <p>She led the women of the tribe of R across the sand rather than be handed to another Nunh, and she named Sunwell. Her door has a bolt only on the inside, and she built it herself.</p>
+      <div class="cup"><i></i>Copper-red cup</div></div>
+    </article>
+    <article class="person" style="--cup:#8a63b8">
+      <img src="art/characters/ysira.jpg" alt="Y'sira Thaal: pale gold braid wrapped in gold chain, violet eyes, violet coat, flame hairpin" loading="lazy">
+      <div class="txt"><h3>Y'sira Thaal</h3><div class="role">Glassmaker · the fourth door</div>
+      <p>The Ul'dahn prodigy who made the Sultana's glass sun, then fled a contract marriage into the desert. She made Sunwell's windows, mirror towers and searchlights, the six cups and the great ringed lens.</p>
+      <div class="cup"><i></i>Violet cup</div></div>
+    </article>
+    <article class="person" style="--cup:#dfe6ea">
+      <img src="art/characters/sevrine.jpg" alt="Sevrine Halde: Veena Viera with black hair tied in red cord, red eyes, smith's apron" loading="lazy">
+      <div class="txt"><h3>Sevrine Halde</h3><div class="role">Veena swordsmith · the fifth door</div>
+      <p>From the Skatay Range, eighteen years apprenticed to master Tenkai in Kugane. She folds steel the old way, and she forged Ember with S'anh.</p>
+      <div class="cup"><i></i>Clear cup with a misty temper line</div></div>
+    </article>
+  </div>
+</section>
+
+<section id="maps">
+  <div class="sect-h"><h2>Maps</h2><span>Tap a map to open it full size</span></div>
+  <div class="maps">
+    <figure class="map">
+      <a href="art/maps/sagolii.jpg"><img src="art/maps/sagolii.jpg" alt="Map of the Sagolii: Ul'dah, Horizon and Vesper Bay on the trade road; the road south past the Glass Pools, Sunwell, the Old Well, Fern Spring and the Weeping Flats to the salt, the red dunes and the far tents; the Sun-Stone, the tribe of S and the Ember Wastes off the road" loading="lazy"></a>
+      <figcaption><b>The Sagolii</b>From the trade road in the north to the far tents in the south. Distances along the road follow the story; places off the road are placed by direction only.</figcaption>
+    </figure>
+    <figure class="map">
+      <a href="art/maps/sunwell.jpg"><img src="art/maps/sunwell.jpg" alt="Map of Sunwell: the walled fortress with the ring of six, Every Child Street, school, well and windmill, storehouse, forge, long hall and market; outside, the moat, kilns, cistern, windpump, glassworks, south quarter, fields and check dams" loading="lazy"></a>
+      <figcaption><b>Sunwell</b>The fortress on its plateau and the town that grew around it.</figcaption>
+    </figure>
+  </div>
+</section>
+</div>
+</body>
+</html>
