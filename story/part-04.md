@@ -452,7 +452,7 @@ She just nodded slowly, as if he'd told her something she'd already suspected, a
 
 #### **Chapter Seven: The Broken Blade**
 
-On the last evening of the spring, she finally brought the hilt to the forge.
+Late in the spring, on an evening when the first real heat had come up off the plateau and stayed after sundown, she finally brought the hilt to the forge.
 
 She'd carried it with her everywhere for six weeks, tucked through her belt or in her hand. She set it down on the anvil very gently, the way you'd set down something sleeping, and stepped back.
 
@@ -576,6 +576,50 @@ Then she reached out with her long pale fingers and took it.
 
 "*Don't make it a habit*," said Kahli. "*Dawn tea's* mine."
 
+Sevrine turned the tin cup slowly in her long fingers. For a while S'anh thought that was the end of it: that she'd drink the tea and lie down, and the two of them would go back to not-talking until morning.
+
+Then she said, "*Now I'll ask one.*"
+
+Kahli didn't look up from the bowstring. "*Ask.*"
+
+"*Your town is building a wall.*" Sevrine's red eyes stayed on the fire. "*Not mending one. Building one. Three kilns burning all night. Hunters mixing mortar when they should be hunting. An iron gate so new the lead around its hinges is still bright, with no lock on the outside of it.*" She paused. "*I sat at that window for six weeks with nothing to do but count. Before that I walked behind other people's wagons for two years. I know what a town looks like when it's waiting for someone to come.*" She looked up at last, across the flames, at Kahli. "*Who's coming?*"
+
+Kahli's hands went still on the bow.
+
+She looked past the fire at S'anh, lying on his blanket with his head on his saddle. He'd thought neither of them knew he was awake. He should have known better. Kahli always knew.
+
+He gave her the smallest nod. *Yours to tell.*
+
+Kahli laid the bow across her knees.
+
+She told it the way she reported tracks at the watchpost: flat and short and in order, with nothing added. A scroll on the stone table in the officers' courtyard, sealed with nine fists. The Nunh of the Sagolii, all of them, meeting at the Sun-Stone in the heart of the deep desert at the summer solstice. A summons for one man, to answer for what he'd done.
+
+"*They call it a Gathering*," said Kahli. "*It's a trial.*" She picked a burr out of the fletching of an arrow that didn't need it. "*If he goes, the ones who hate him know he's gone. If he doesn't go, they come to us. All of them. With every spear they have.*" She jerked her chin toward the north, toward the walls two days behind them. "*That's what the bricks are for.*"
+
+Sevrine didn't move. Only her ears, very slowly, came forward.
+
+"*Answer for what?*"
+
+"*For not being a Nunh*," said Kahli. "*For keeping the boys when they come of age. For letting the women choose. For leaving the gate open.*" Her silver eyes narrowed at the fire. "*Every one of those men has sent a son into the sand. He's the proof they didn't have to.*"
+
+It was the first time anyone had said *Sun-Stone* out loud in weeks. S'anh lay very still and listened to it land. He'd been carrying it the whole spring the way you carry a stone in your boot: walking on it, working on it, building walls around it, never once taking the boot off to look.
+
+"*And he's going*," said Sevrine.
+
+"*He's going.*"
+
+"*With what?*"
+
+Kahli frowned at her. "*With us. With his mother. With his mouth, mostly.*" She shrugged one shoulder. "*He talks people into things. You'll have noticed.*"
+
+Sevrine's red eyes moved, slowly, to S'anh.
+
+Not to his face. To his left hip, where his hand had come to rest on the blanket without his asking it to, his thumb lying against nothing at all.
+
+She didn't say anything. She filled Kahli's cup from the pot at the edge of the coals, not boiling, just before, and drank it all, very slowly, and lay down on her side of the fire with her back to them. But for a long time afterward, while the starlight crawled along the quartz in the walls, S'anh saw her ears. They had swiveled toward him in the dark.
+
+As he watched, she pressed them flat.
+
 In the morning they walked the wash on foot, leading the birds, with S'anh in front and the sight open. The walls closed in until they could have touched both sides at once with their arms out, and then opened again into a little round bay of pale sand where the wash bent. In the middle of the bay the floor dipped. It was very shallow, and the wind had nearly filled it, but when S'anh stood at its edge and looked, he could see the shape: a low bowl in the sand, a dozen yalms across, with a faint lip of darker gravel around it, like the rim of a cup.
 
 "*What made that?*" said Kahli.
@@ -598,11 +642,23 @@ Behind her, on the rim of the bowl, Kahli stood with her bow unstrung on her sho
 
 #### **Chapter Nine: Folding**
 
-They forged it over the first three weeks of summer.
+They forged it over the last three weeks of spring.
 
 It was the hardest thing S'anh had ever done at an anvil, in this life or, he suspected, any other.
 
 The sky-iron had to be smelted first, broken out of its stone. Then it had to be combined with sand-iron, which they made themselves in a clay furnace M'naya built to Sevrine's precise instructions on the plateau. Fine black iron sand from the bottom of the east wash went in with charcoal, and the furnace burned three days and three nights without stopping. S'anh, R'tavo and Sevrine took turns at the bellows. M'naya brought food. Y'sira came out at night and sat with whoever was on watch, telling scandalous stories about the Goldsmiths' Guild until they laughed so hard they nearly let the fire drop.
+
+On the third night, in the last bell before dawn, it was S'anh at the bellows and Sevrine sitting watch beside him, the furnace roaring orange through the spy-hole between them. Y'sira had gone to bed. The plateau was black and cold and enormous all around the little island of heat.
+
+Sevrine had been quiet a long time.
+
+"*How many days*," she said, "*to the solstice?*"
+
+He didn't have to count. He'd been counting since the night he read the scroll at the fire, whether he wanted to or not.
+
+"Sixty-two."
+
+Sevrine nodded once and said nothing else. But when R'tavo came up the slope at dawn, yawning, to take the bellows, she waved him off, took the bellows out of S'anh's hands, and worked them herself until the sun was well up: steady as a heartbeat, never hurrying, as if the furnace were one more thing that could be made to go faster if she leaned on it hard enough and long enough.
 
 On the fourth morning they broke the furnace open and found, at the bottom of the clay, a rough black bloom of steel as big as a man's head, still smoldering red at its heart. Sevrine broke it with a hammer and sorted the pieces by the way they shattered, the way her master had taught her. She held each one up to the light and set it on one side or the other.
 
@@ -688,7 +744,7 @@ S'anh looked at the sword in her hands.
 
 "It's your master's," he said. "It's yours."
 
-"*It's my master's hilt*," said Sevrine. "*The blade is ours. Yours and mine, and R'tavo's, and the potter's furnace, and the glassmaker's lacquer, and a star that fell in the Lantern Wash.*" Her red eyes were steady. "*And I've watched you every morning for two months. Standing at the bottom of that stair. Holding your left hand at your hip.*" She held it out further. "*Test it.*"
+"*It's my master's hilt*," said Sevrine. "*The blade is ours. Yours and mine, and R'tavo's, and the potter's furnace, and the glassmaker's lacquer, and a star that fell in the Lantern Wash.*" Her red eyes were steady. "*And I've watched you for two months. At the bottom of that stair, when you think I don't see. In the forge, with your left hand at your hip.*" She held it out further. "*Test it.*"
 
 S'anh took it.
 
@@ -752,11 +808,19 @@ S'anh looked up.
 
 "*Before the solstice*," she said. "*If you're going to stand in front of the Nunh of the Sagolii at the Sun-Stone with that look on your face, you're not going to do it empty-handed.*" Her thin lips moved very slightly, the closest thing to a smile he'd seen from her. "*It would offend me professionally.*"
 
+S'anh thought of the Lantern Wash: the quartz glimmering in the walls, Kahli's tin cup going across the fire, and the Viera's red eyes moving slowly to his empty hip.
+
+"That's what you were asking," he said. "At the wash. *With what.*"
+
+Sevrine settled her master's sword at her own hip, where it belonged.
+
+"*I don't ask questions*," she said, "*unless I mean to do something about the answer.*"
+
 #### **Chapter Eleven: Mirrors, and Other Voices**
 
-While Sevrine forged, Sunwell kept building.
+While Sevrine forged, Sunwell kept building. It had never stopped.
 
-The moat had been R'halla's idea. She'd stood in front of the slate board in the school one night with her arms crossed and studied S'anh's diagrams of the walls for a long time before she spoke.
+The moat had been R'halla's idea, back in the spring, in the week the Viera first came to the forge. She'd stood in front of the slate board in the school one night with her arms crossed and studied S'anh's diagrams of the walls for a long time before she spoke.
 
 "*The cistern fills every winter*," she said. "*From the floods.*" She tapped the board. "*Dig a ditch all the way around the walls. Deep. Line it with brick so it holds water. Then cut a channel from the cistern to the ditch with a gate in it.*" Her pale green eyes were flat and practical. "*Keep it dry. Most days. Then if anyone comes —*"
 
@@ -774,7 +838,17 @@ R'halla's ears went flat against her cropped red hair. Her scarred face did some
 
 "*Don't say things like that*," she muttered. "*In front of the slate.*" She turned away and walked out of the school with great dignity, and he heard her tail thump against the doorframe on the way.
 
-They dug it over six weeks. Every hand in Sunwell that could hold a shovel worked on it, even the old women, even the children carrying away baskets of sand. M'naya's kilns ran day and night for the lining. Where the road came up to the gate they left the ground whole and paved it, a long gentle cart slope running down into the ditch and up again to the gate, so the wagons could still come and go on the dry days. When they opened the cistern gate for the first time to test it, and the cold water roared down the brick channel into the deep dry trench and spread all the way around the fortress, the whole of Sunwell stood on the walls and cheered. The children jumped in and had to be hauled out by the hunters, shrieking with delight.
+They'd been digging ever since.
+
+Six weeks of it, every hand in Sunwell that could hold a shovel and wasn't needed at the anvil or the bellows. The old women dug, and the hunters, and G'nessa with her bow laid on the bank beside her where she could reach it. The children carried away the sand in baskets on their heads, in long chattering lines, and tipped it out on the plateau in heaps that the wind took back a little every night. All through the three weeks of the folding, while S'anh and Sevrine sang their two hammers across the anvil up on the plateau, the ringing had come down the slope to meet the scrape and chunk of a hundred shovels, and the two sounds had seemed, after a while, like one sound: Sunwell, working.
+
+M'naya's kilns ran day and night for the lining. Where the road came up to the gate they left the ground whole and paved it, a long gentle cart slope running down into the ditch and up again to the gate, so the wagons could still come and go on the dry days. R'tavo forged the sluice gate for the channel, a slab of iron as thick as his thumb that rose and fell on a chain, and tested it forty times before anyone else was allowed to touch it.
+
+They laid the last course of the lining in the week after the first draw. Two days later, at noon, with the whole of Sunwell standing on the walls, R'halla put her shoulder to the windlass and opened the cistern gate.
+
+For a heartbeat nothing happened.
+
+Then the cold water came roaring down the brick channel into the deep dry trench, brown and foaming at its leading edge, and split at the corner of the south wall, and ran both ways around the fortress at once, east and west, like two arms going around something to hold it. When the two arms met under the north wall, the whole of Sunwell cheered. The children jumped in and had to be hauled out by the hunters, shrieking with delight. R'dai collected on three separate bets about which way the water would get there first, and G'nessa, who never laughed, was seen to smile.
 
 That night R'halla came to his door, which she had never once done. She'd always waited for him to come to her.
 
@@ -784,9 +858,9 @@ He stepped aside.
 
 In the morning the door was still shut. The window glass was fogged on the inside, and somewhere in the courtyard R'dai was telling G'nessa, very loudly, that she'd won a bet.
 
-Y'sira's idea was the mirrors.
+The mirrors were Y'sira's idea. The towers were everyone's.
 
-"*You'll be seven days away*," she said, standing beside him on the east wall in the evening, her violet coat wrapped around her and her golden braid over her shoulder. "*Eight. If anything happens to you, we won't know for a week. If anything happens to us, you won't know until you come home and find it.*"
+"*You'll be seven days away*," she'd said, standing beside him on the east wall one evening, her violet coat wrapped around her and her golden braid over her shoulder. "*Eight. If anything happens to you, we won't know for a week. If anything happens to us, you won't know until you come home and find it.*"
 
 "I know."
 
@@ -798,27 +872,37 @@ Y'sira's idea was the mirrors.
 
 She'd made mirrors in the Guild for the great houses of Ul'dah, flat glass silvered on the back and polished until it gleamed. She'd made them for rich women to admire themselves in, she said, and hated every one. But on a clear day in the open desert, a mirror could throw a flash of sunlight twenty malms or more.
 
-They built five towers stretching south toward the Sun-Stone, each on a high point in sight of the next, each with one of Y'sira's mirrors mounted on an iron swivel. S'anh taught a code of long flashes and short ones, a pattern for every letter, to anyone who wanted to learn. He didn't know exactly where he'd learned it himself. It was another of the things that were just there. Kahli learned it in an evening and could read it faster than he could send it by the end of the week, which annoyed him more than he admitted.
+So they built five towers stretching south toward the Sun-Stone, each on a high point in sight of the next. The hunters of the tribe of R scouted the ridges and picked the sites, arguing over every one. The hunters hauled stone up to them on sledges, with S'renn on the back of every rope, his mouth set, saying nothing. M'naya fired bricks for the tops. R'tavo forged five iron swivels that turned at a touch of one finger, and Y'sira blew and silvered five mirrors, each as wide as a cartwheel, and nearly set her own braid alight on the third one. Two people volunteered to keep each tower for every one that was needed, and drew lots for it at the fire, and the losers sulked.
 
-The first test message came up the line at sunset, a tiny flickering spark on the far southern horizon.
+S'anh taught a code of long flashes and short ones, a pattern for every letter. He didn't know exactly where he'd learned it himself. It was another of the things that were just there. He taught it at the school in the evenings, chalked on the slate, and the school filled up in a way it never had for sums. The hunters came, and the tower-keepers, and the women from the kilns with clay still on their arms. R'veyra came, and sat at the back on her stool with her cane across her knees and her eyes closed, and nobody could tell whether she was learning it or asleep until the third night, when she rapped out SLOW DOWN on the floor with the end of her cane and made the whole room laugh.
+
+Kahli learned it in an evening and could read it faster than he could send it by the end of the week, which annoyed him more than he admitted.
+
+The children learned it fastest of all. Within days they had begged and traded every broken scrap of mirror glass from Y'sira's furnace, and the courtyard at sunset was full of tiny dancing flecks of light as they flashed messages at each other from roof to roof and wall to wall. Most of the messages, Y'sira reported, scandalized, were rude.
+
+"*Spelled correctly?*" said S'anh.
+
+Y'sira considered. "*Mostly.*"
+
+The first true message came up the line at sunset, two days before the second blade was done: a tiny flickering spark on the far southern horizon, passed tower to tower to tower, until the nearest one, on the ridge two malms south of the gate, caught it and threw it at the walls.
+
+Half of Sunwell was up there waiting. They read it aloud together, letter by letter, the old women and the hunters and the children all at once, a hundred voices spelling in the dusk.
+
+*A. L. L. W. E. L. L.*
 
 *ALL WELL.*
+
+Then the children on the parapet raised their scraps of glass to the last of the sun and flashed it back at the tower, all of them, a dozen ragged messages at once, so that the keeper up there must have seen the whole north wall of Sunwell glittering like the Lantern Wash.
 
 Y'sira watched it with her violet eyes very wide.
 
 "*They used to call it vanity*," she said softly. "*In the Guild. Mirrors. A thing for looking at yourself.*" She shook her head slowly. "*Look what it does when you point it at someone else.*"
 
-She turned and kissed his cheek, quickly, the way she always did when she thought no one was looking.
-
-R'dai, on the wall below, whistled.
-
-"I'm *not paying you for that one*," said Y'sira over her shoulder, without turning around. "*That one was* free."
-
 #### **Chapter Twelve: The Blade With No Name Yet**
 
 Sevrine finished the second blade nine days before he had to leave.
 
-He'd known she was making it, because everyone knew. She'd smelted the last of the sky-iron with the last of the sand-iron in a second, smaller clay furnace on the plateau, and this time she'd done the bellows alone for three days and three nights and wouldn't let anyone spell her. She'd struck it alone too, with R'tavo at the long hammer instead of S'anh. "*It's for him*," she'd told R'tavo, when he asked why. "*He can't strike his own. It isn't done.*" R'tavo had nodded as if this made complete sense, and gone to the anvil, and come back that night with his arms shaking and a look on his face like a man who'd been let into a temple.
+He'd known she was making it, because everyone knew. She'd smelted the last of the sky-iron with the last of the sand-iron in a second, smaller clay furnace on the plateau, and this time she'd done the bellows alone for three days and three nights and wouldn't let anyone spell her. She'd led the folding herself too, with R'tavo at the long hammer instead of S'anh. "*It's for him*," she'd told R'tavo, when he asked why. "*He can't strike his own. It isn't done.*" R'tavo had nodded as if this made complete sense, and gone to the anvil, and come back that night with his arms shaking and a look on his face like a man who'd been let into a temple.
 
 S'anh hadn't been allowed to see any of it. When he came to the forge, the blade was always under a cloth. When he asked, Sevrine said "*Not yet*," in a voice that closed the subject like a door.
 
@@ -870,6 +954,50 @@ It hadn't. It had been under a cloth in the forge.
 
 He didn't tell anyone. He didn't know what he'd say.
 
+The fire that night was the biggest Sunwell had built since the night he'd read the scroll aloud.
+
+Nobody had called it. People just came: the hunters in from the moat, the women from the kilns, the old ones on their sticks, the children who were supposed to be in bed and kept being sent back to it and kept coming out again. Nine days. Everyone knew what had to be settled, and for a long time, with all of Sunwell sitting in the firelight, nobody said it.
+
+S'anh had meant to say it himself. He'd had it ready since the moat filled. *Kahli, because she can track anything that moves and see in the dark. And no one else. The fewer who go, the more stay on the walls.* He'd said it to himself so many times on the north wall that it had worn smooth, like a stone in a stream.
+
+R'halla spoke first.
+
+She stood at the edge of the firelight with her arms crossed and her sword at her hip, the way she'd stood on the first night, the night of the scroll.
+
+"*If the war-leader goes, everybody in the Sagolii knows the walls are thin*," she said, flatly, to the whole of Sunwell. "*I stay. I hold the gate.*"
+
+She didn't look at S'anh when she said it. That was how he knew what it cost her.
+
+He opened his mouth.
+
+His mother stood up.
+
+"*Any hunter of a tribe may speak at a Gathering*," she said. "*That's the old rule. And I'm still a hunter of the tribe of S, whatever S'kael says.*" She touched the cord of sand-worm teeth at her throat, R'halla's cord, the one R'halla had given her the autumn she came to Sunwell with her arm in a sling. "*I'm going to stand in front of every Nunh in the Sagolii and tell them what was done to my sons. Out loud. In front of everyone.*" Her pale gold eyes were very steady. "*Nobody's ever done that. I want to be the first.*"
+
+The fire cracked. Across it, S'renn had gone very still with his head against S'mira's shoulder.
+
+S'anh looked at his mother. She looked back at him, and he closed his mouth again, because he'd been her son for twenty-one years and he knew that look. It was the look she'd given the sand the morning she'd carried him out of the camp in a sling for the first time. It didn't argue. It just went.
+
+Then G'nessa stood up, the way she had in the autumn, and didn't say anything at all.
+
+R'halla looked at her across the fire for a long moment. Then she nodded. G'nessa sat down again and put her hand on G'teo's head, and that was all.
+
+And then, at the very back, on the bench by the school wall, the Viera unfolded herself, and kept unfolding, until she stood a full head taller than anyone in the firelight. Her master's sword was at her hip. Her red eyes found S'anh across the flames and stayed there.
+
+"*I'm going too*," said Sevrine.
+
+Somebody near the kilns laughed, nervously, and stopped.
+
+"*If anyone at the Sun-Stone wants to cast out a Tia for breaking the old law*," said Sevrine, in her cool, careful Eorzean, "*they can explain it to the smith who forged his sword.*"
+
+She sat down again. She folded her long white hands in her lap.
+
+For a moment nobody said anything at all. Then R'dai, at the edge of the light, let out a low whistle, and the children started talking all at once, and somewhere old R'veyra cackled into her cane.
+
+S'anh felt Kahli go very still at his side.
+
+She didn't say anything. She didn't say anything for the rest of the night. But when he looked down, much later, when the fire had burned to coals and people were drifting off to bed, he saw that she'd been turning her tin cup over and over in her hands the whole time, the one she'd held out across another fire, two days south, in the Lantern Wash.
+
 #### **Chapter Thirteen: The Last Dawn**
 
 On the night before they left, S'anh couldn't sleep, so he didn't try.
@@ -894,7 +1022,7 @@ It was a tiny disc of polished mirror glass on a cord, no bigger than a coin.
 
 He sat with R'halla on the south wall where the old foundation had crumbled, now solid brick from base to parapet. They didn't talk. After a while she took his hand in her scarred one and held it hard enough to hurt, and didn't let go until the moon went down.
 
-She wasn't coming. They'd settled it at the fire, and she'd been the one to settle it. "*If the war-leader goes, everybody in the Sagolii knows the walls are thin*," she'd said, flatly, to the whole of Sunwell. "*I stay. I hold the gate.*" And then, to S'anh alone, afterward, in the dark at the foot of the wall stair, in a voice he'd never heard from her: "*Bring her back. Your mother. Whatever they do. Bring her back.*"
+She wasn't coming. She'd said so at the fire, before anyone could say it for her. And then, to S'anh alone, afterward, in the dark at the foot of the wall stair, in a voice he'd never heard from her: "*Bring her back. Your mother. Whatever they do. Bring her back.*"
 
 Then, in the last bell before dawn, he climbed the northwest watchpost with two cups of mint tea.
 
@@ -916,9 +1044,9 @@ On the east wall, a hundred yalms away, a tall pale figure was doing her dawn ex
 
 Kahli watched her with her silver eyes narrowed.
 
-"*She's coming with you*," she said. It wasn't a question.
+"*She meant it*," she said. "*At the fire.*" It wasn't a question.
 
-"She asked to," said S'anh. "She said if anyone at the Sun-Stone wanted to cast out a Tia for breaking the old law, they could explain it to the smith who forged his sword."
+"She means everything she says," said S'anh. "I don't think she knows how to do it any other way."
 
 Kahli was quiet for a long time.
 
@@ -936,11 +1064,7 @@ Sevrine looked at the cup for a long moment. Then she took it.
 
 Five of them rode south: S'anh, Kahli, Sevrine, G'nessa, and S'anh's mother, S'yarra.
 
-His mother had settled it at the fire three nights before, in a voice that left no room for argument.
-
-"*Any hunter of a tribe may speak at a Gathering*," she said. "*That's the old rule. And I'm still a hunter of the tribe of S, whatever S'kael says.*" She touched the cord of sand-worm teeth at her throat, R'halla's cord, the one R'halla had given her the autumn she came to Sunwell with her arm in a sling. "*I'm going to stand in front of every Nunh in the Sagolii and tell them what was done to my sons. Out loud. In front of everyone.*" Her pale gold eyes were very steady. "*Nobody's ever done that. I want to be the first.*"
-
-G'nessa hadn't said why she was coming. She'd just stood up at the fire again, the way she had in the autumn, and R'halla had looked at her for a long moment and nodded. Her sons stayed with M'naya again. G'teo, who was six now and fastest at sums of anyone in the school, had shaken S'anh's hand at the gate like a small grave elder and said, "*Bring her back*," and S'anh had promised.
+G'nessa still hadn't said why she was coming. She'd stood up at the fire, and R'halla had nodded, and that had been the whole of it. Her sons stayed with M'naya again. G'teo, who was six now and fastest at sums of anyone in the school, had shaken S'anh's hand at the gate like a small grave elder and said, "*Bring her back*," and S'anh had promised.
 
 They rode seven days through the deep Sagolii. They passed the five mirror towers one by one, each with its keeper waving from the top and its mirror flashing *GOOD LUCK* down the line after them. Beyond the last tower, the land went flat and red and endless, and there was nothing to see but sand and sky.
 
